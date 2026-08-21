@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kartei Pro · Teil 2 — Redemittel und meine Wörter</title>
+<style>
+:root{--bg:#0e1218;--panel:#171d26;--panel2:#1f2732;--line:#2c3744;--tx:#eaf0f6;--tx2:#93a4b5;
+ --acc:#5aa9e6;--ok:#5fb87a;--bad:#d9704f;--warm:#e8b04b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.5;padding-bottom:50px}
+.wrap{max-width:800px;margin:0 auto;padding:16px}
+header{padding:16px 0 10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+h1{font-size:18px;margin:0 0 4px;letter-spacing:-.2px}
+.sub{color:var(--tx2);font-size:12.5px}
+.ver{display:inline-block;background:#1d4e78;color:#dff0ff;font-size:10.5px;font-weight:800;
+ letter-spacing:.6px;padding:2px 8px;border-radius:5px;margin-right:8px;vertical-align:middle}
+.mods{display:flex;gap:6px;margin:12px 0 4px}
+.mod{flex:1;padding:12px 6px;background:var(--panel);border:1px solid var(--line);border-radius:11px;
+ color:var(--tx2);font-size:13.5px;font-weight:800;text-align:center;cursor:pointer}
+.mod.on{background:#22303d;color:#dff0ff;border-color:var(--acc)}
+.tabs{display:flex;gap:6px;margin:8px 0 12px}
+.tab{flex:1;padding:11px 6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+ color:var(--tx2);font-size:13px;font-weight:700;text-align:center;cursor:pointer}
+.tab.on{background:var(--acc);color:#08131d;border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{padding:6px 11px;border-radius:99px;background:var(--panel);border:1px solid var(--line);
+ font-size:12.5px;color:var(--tx2);cursor:pointer;user-select:none}
+.chip.on{color:#fff;font-weight:700}
+.count{font-size:12px;color:var(--tx2);margin-bottom:10px}
+.grp{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:800;
+ margin:20px 0 9px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+.p{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);
+ border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.pde{font-size:17px;font-weight:800;color:#bfe0fa;line-height:1.4}
+.plat{font-size:13.5px;color:var(--warm);margin-top:3px;letter-spacing:.3px}
+.pru{font-size:14px;margin-top:5px}
+.pw{font-size:12.5px;color:var(--tx2);background:#131b24;border-left:3px solid #2c4459;
+ padding:8px 10px;border-radius:0 8px 8px 0;margin-top:9px;line-height:1.55}
+.dia{margin-top:9px;padding:9px 11px;background:#131a21;border-radius:9px}
+.dia .t{font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--tx2);font-weight:800;margin-bottom:4px}
+.dia div.l{font-size:13.5px;padding:2px 0}
+.dia div.l b{color:var(--acc)}
+.dia div.l.ru{color:var(--tx2);font-size:12.5px}
+.speak{float:right;font-size:11px;padding:5px 10px;border-radius:7px;background:var(--panel2);
+ border:1px solid var(--line);color:var(--acc);cursor:pointer;font-weight:700}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:9px}
+.row label{font-size:12px;color:var(--tx2);min-width:112px}
+select{font-family:inherit;font-size:13.5px;padding:9px;border-radius:9px;background:var(--panel2);
+ color:var(--tx);border:1px solid var(--line);width:100%}
+button{font-family:inherit;font-size:14px;font-weight:700;padding:13px 14px;border-radius:10px;
+ border:1px solid var(--line);background:var(--panel2);color:var(--tx);cursor:pointer;flex:1;min-width:104px}
+button.pr{background:var(--acc);color:#08131d;border-color:var(--acc)}
+button.g{background:#18301f;color:var(--ok);border-color:#2b4634}
+button.r{background:#2e1c18;color:var(--bad);border-color:#482c24}
+.btns{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.bar{height:5px;background:var(--panel2);border-radius:9px;overflow:hidden;margin:12px 0 6px}
+.bar>i{display:block;height:100%;background:var(--acc);width:0;transition:.3s}
+.stat{display:flex;justify-content:space-between;font-size:12px;color:var(--tx2)}
+.big{min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.prompt{font-size:21px;font-weight:600;line-height:1.4}
+.answer{font-size:19px;font-weight:800;color:#bfe0fa;line-height:1.45}
+.hint{font-size:11px;color:var(--tx2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:9px}
+.note{font-size:12px;color:var(--tx2);margin-top:10px;line-height:1.6}
+.warn{background:#2e1c18;border:1px solid #482c24;color:#e2a58c;padding:12px 14px;border-radius:10px;
+ font-size:12.5px;margin-bottom:12px;line-height:1.6}
+.nowplay{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--tx2);text-align:center;min-height:14px}
+.timer{font-size:38px;font-weight:800;color:var(--acc);text-align:center;font-variant-numeric:tabular-nums;min-height:46px}
+.legend{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 15px;
+ margin-bottom:12px;font-size:12.5px;color:var(--tx2);line-height:1.6}
+.nojs{background:#2e2418;border:1px solid #4a3f28;color:#e5c88f;padding:12px 14px;border-radius:10px;
+ font-size:12.5px;margin-bottom:14px;line-height:1.6}
+kbd{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:11px}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e1218">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kartei 2">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Kartei Pro · Teil 2</h1>
+  <div class="sub" id="hdr"><span class="ver">версия 2 · 20.08.2026</span>63 готовых фраз · 133 слов из моих текстов · транскрипция · аудио</div>
+</header>
+
+<div class="nojs" id="nojs">
+  <b>Режим чтения.</b> Здесь работают только карточки — дрилл и аудио требуют настоящего браузера.
+  Открой приложение по его адресу, а не как сохранённый файл.
+</div>
+
+<div class="mods" id="mods" style="display:none">
+  <div class="mod on" data-o="phr">🗣 Фразы</div>
+  <div class="mod" data-o="wrt">📖 Мои слова</div>
+</div>
+
+<div class="tabs" id="tabs" style="display:none">
+  <div class="tab on" data-m="liste">Список</div>
+  <div class="tab" data-m="drill">Дрилл</div>
+  <div class="tab" data-m="audio">🎧 Аудио</div>
+</div>
+
+<div id="liste">
+  <div class="legend" id="leg">Готовые фразы по функциям. Их не переводят — их достают целиком.
+  Задача одна: чтобы в нужный момент фраза выскочила сама, без сборки из слов.</div>
+
+  <div id="mod-phr">
+    <div class="chips" id="chips"><div class="chip on" style="background: rgb(217, 112, 79); border-color: rgb(217, 112, 79);">Спасение</div><div class="chip on" style="background: rgb(90, 169, 230); border-color: rgb(90, 169, 230);">Обращение и просьба</div><div class="chip on" style="background: rgb(95, 184, 122); border-color: rgb(95, 184, 122);">Благодарность и извинение</div><div class="chip on" style="background: rgb(185, 140, 224); border-color: rgb(185, 140, 224);">Своё мнение</div><div class="chip on" style="background: rgb(232, 176, 75); border-color: rgb(232, 176, 75);">Согласие и несогласие</div><div class="chip on" style="background: rgb(79, 196, 196); border-color: rgb(79, 196, 196);">Вопрос собеседнику</div><div class="chip on" style="background: rgb(224, 132, 90); border-color: rgb(224, 132, 90);">Быт в Дрездене</div></div>
+    <div class="count" id="cnt">63 из 63</div>
+    <div id="list"><div class="grp" style="color:#d9704f">Спасение · 10</div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="0" data-o="phr">🔊 вслух</button><div class="pde">Ehrlich gesagt, ich habe die Frage nicht verstanden.</div><div class="plat">[ЭА-лихь гэ-ЗАКТ, ихь ХА-бэ ди ФРА-гэ нихьт фэа-ШТАН-дэн]</div><div class="pru">Честно говоря, я не понял вопрос.</div><div class="pw">Главная фраза экзамена. Молчание стоит баллов, эта фраза — ноль. Экзаменатор просто переформулирует.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Was verstehen Sie unter einer guten Führungskraft?</div><div class="l"><b>—</b> Ehrlich gesagt, ich habe die Frage nicht verstanden.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="1" data-o="phr">🔊 вслух</button><div class="pde">Könnten Sie die Frage bitte anders formulieren?</div><div class="plat">[КЁН-тэн зи ди ФРА-гэ БИ-тэ АН-дас фор-му-ЛИИ-рэн]</div><div class="pru">Не могли бы вы сформулировать вопрос иначе?</div><div class="pw">Продолжение предыдущей. Просишь не повторить, а переформулировать — это умнее, повтор той же формулировки не поможет.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Natürlich. Was macht für Sie eine gute Führungskraft aus?</div><div class="l"><b>—</b> Ah, jetzt verstehe ich. Also, meiner Meinung nach …</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="2" data-o="phr">🔊 вслух</button><div class="pde">Könnten Sie das bitte wiederholen?</div><div class="plat">[КЁН-тэн зи дас БИ-тэ ВИИ-да-ХОО-лэн]</div><div class="pru">Не могли бы вы повторить?</div><div class="pw">Когда просто не расслышал. Вежливо и абсолютно нормально.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Wie lange arbeiten Sie schon in diesem Bereich?</div><div class="l"><b>—</b> Entschuldigung, könnten Sie das bitte wiederholen?</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="3" data-o="phr">🔊 вслух</button><div class="pde">Entschuldigung, ich habe Sie akustisch nicht verstanden.</div><div class="plat">[энт-ШУЛЬ-ди-гунг, ихь ХА-бэ зи а-КУС-тиш нихьт фэа-ШТАН-дэн]</div><div class="pru">Извините, я вас не расслышал.</div><div class="pw">Важное различие: akustisch значит «не расслышал», а не «не понял смысл». Показывает, что язык ты знаешь, просто было тихо.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Kein Problem, ich spreche etwas lauter.</div><div class="l"><b>—</b> Vielen Dank.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="4" data-o="phr">🔊 вслух</button><div class="pde">Was bedeutet das Wort …?</div><div class="plat">[вас бэ-ДОЙ-тэт дас ВОРТ]</div><div class="pru">Что означает слово …?</div><div class="pw">Прямо и без стеснения. Спросить значение слова — не позор, это нормальная стратегия.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Was bedeutet das Wort „Betriebsklima“?</div><div class="l"><b>—</b> Damit meint man die Stimmung unter den Kollegen.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="5" data-o="phr">🔊 вслух</button><div class="pde">Moment bitte, ich muss kurz überlegen.</div><div class="plat">[мо-МЭНТ БИ-тэ, ихь мус курц юю-ба-ЛЭЭ-гэн]</div><div class="pru">Момент, мне нужно подумать.</div><div class="pw">Покупает тебе пять секунд легально. Гораздо лучше, чем растерянная пауза.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Und wie würden Sie in dieser Situation reagieren?</div><div class="l"><b>—</b> Moment bitte, ich muss kurz überlegen.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="6" data-o="phr">🔊 вслух</button><div class="pde">Können Sie bitte etwas langsamer sprechen?</div><div class="plat">[КЁ-нэн зи БИ-тэ ЭТ-вас ЛАНГ-заа-ма ШПРЭ-хьэн]</div><div class="pru">Не могли бы вы говорить помедленнее?</div><div class="pw">На экзамене и в жизни. Немцы обычно сразу сбавляют темп и не обижаются.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Ja, natürlich, entschuldigen Sie.</div><div class="l"><b>—</b> Danke, das hilft mir sehr.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="7" data-o="phr">🔊 вслух</button><div class="pde">Wie meinen Sie das genau?</div><div class="plat">[ви МАЙ-нэн зи дас гэ-НАУ]</div><div class="pru">Что именно вы имеете в виду?</div><div class="pw">Уточняешь смысл, а не слово. Заодно показываешь, что слушаешь внимательно.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Der Aufwand hält sich in Grenzen.</div><div class="l"><b>—</b> Wie meinen Sie das genau?</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="8" data-o="phr">🔊 вслух</button><div class="pde">Ich bin mir nicht sicher, ob ich Sie richtig verstanden habe.</div><div class="plat">[ихь бин миа нихьт ЗИ-хьа, оп ихь зи РИХЬ-тихь фэа-ШТАН-дэн ХА-бэ]</div><div class="pru">Я не уверен, что правильно вас понял.</div><div class="pw">Самая взрослая форма. Не «я тупой», а «давайте сверимся» — звучит как уровень C1.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Das haben Sie fast richtig verstanden. Ich meinte …</div><div class="l"><b>—</b> Ah, gut, danke für die Klarstellung.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="9" data-o="phr">🔊 вслух</button><div class="pde">Das heißt also, dass …?</div><div class="plat">[дас ХАЙСТ АЛЬ-зо, дас]</div><div class="pru">То есть вы имеете в виду, что …?</div><div class="pw">Переспрашиваешь своими словами. Двойная польза: и понял, и показал понимание.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Genau, so ist es gemeint.</div><div class="l"><b>—</b> Gut, dann kann ich darauf antworten.</div></div></div><div class="grp" style="color:#5aa9e6">Обращение и просьба · 8</div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="10" data-o="phr">🔊 вслух</button><div class="pde">Entschuldigen Sie bitte, könnten Sie mir helfen?</div><div class="plat">[энт-ШУЛЬ-ди-гэн зи БИ-тэ, КЁН-тэн зи миа ХЭЛЬ-фэн]</div><div class="pru">Извините, вы не могли бы мне помочь?</div><div class="pw">Универсальный вход в разговор с незнакомым человеком на улице или в магазине.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Ja gern, worum geht es?</div><div class="l"><b>—</b> Ich suche die Haltestelle Richtung Neustadt.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="11" data-o="phr">🔊 вслух</button><div class="pde">Darf ich Sie kurz stören?</div><div class="plat">[дарф ихь зи курц ШТЁЁ-рэн]</div><div class="pru">Можно вас на минуту отвлечь?</div><div class="pw">В офисе, когда человек занят. Слово kurz здесь важно — обещает, что ненадолго.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Ja, bitte. Was gibt es?</div><div class="l"><b>—</b> Ich habe eine kurze Frage zum Zeitplan.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="12" data-o="phr">🔊 вслух</button><div class="pde">Wäre es möglich, den Termin zu verschieben?</div><div class="plat">[ВЭЭ-рэ эс МЁЁК-лихь, дэн ТЭР-мин цу фэа-ШИИ-бэн]</div><div class="pru">Было бы возможно перенести встречу?</div><div class="pw">Konjunktiv II смягчает просьбу до предела. Wäre вместо ist — и вопрос перестаёт звучать как требование.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Das sollte machbar sein. Wann passt es Ihnen?</div><div class="l"><b>—</b> Am liebsten nächste Woche.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="13" data-o="phr">🔊 вслух</button><div class="pde">Ich hätte eine Frage.</div><div class="plat">[ихь ХЭ-тэ АЙ-нэ ФРА-гэ]</div><div class="pru">У меня был бы вопрос.</div><div class="pw">Мягче, чем Ich habe eine Frage. По-русски звучит странно, по-немецки — вежливо и естественно.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Ja bitte, fragen Sie.</div><div class="l"><b>—</b> Wo muss ich die Unterlagen abgeben?</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="14" data-o="phr">🔊 вслух</button><div class="pde">Könnten Sie mir kurz weiterhelfen?</div><div class="plat">[КЁН-тэн зи миа курц ВАЙ-та-хэль-фэн]</div><div class="pru">Не могли бы вы мне подсказать?</div><div class="pw">weiterhelfen — не «помочь вообще», а «подсказать, направить». Ровно то, что нужно в ведомстве.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Ich versuche es. Worum geht es denn?</div><div class="l"><b>—</b> Ich weiß nicht, welches Formular ich brauche.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="15" data-o="phr">🔊 вслух</button><div class="pde">Ich wollte fragen, ob …</div><div class="plat">[ихь ВОЛЬ-тэ ФРАА-гэн, оп]</div><div class="pru">Я хотел спросить, …</div><div class="pw">Прошедшее время wollte здесь работает как смягчитель. Немцы так делают постоянно.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Ja?</div><div class="l"><b>—</b> Ich wollte fragen, ob der Kurs noch Plätze hat.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="16" data-o="phr">🔊 вслух</button><div class="pde">Hätten Sie kurz Zeit für mich?</div><div class="plat">[ХЭ-тэн зи курц ЦАЙТ фюа михь]</div><div class="pru">Найдётся у вас минутка для меня?</div><div class="pw">Для разговора с шефом или коллегой. Спрашиваешь разрешения занять время — это ценится.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Klar, kommen Sie rein.</div><div class="l"><b>—</b> Danke, es dauert wirklich nur fünf Minuten.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="17" data-o="phr">🔊 вслух</button><div class="pde">Dürfte ich Sie um etwas bitten?</div><div class="plat">[ДЮРФ-тэ ихь зи ум ЭТ-вас БИ-тэн]</div><div class="pru">Могу ли я вас кое о чём попросить?</div><div class="pw">Самая вежливая форма из всех. Заодно тренирует bitten um + Akkusativ.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Selbstverständlich.</div><div class="l"><b>—</b> Könnten Sie am Freitag für mich einspringen?</div></div></div><div class="grp" style="color:#5fb87a">Благодарность и извинение · 11</div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="18" data-o="phr">🔊 вслух</button><div class="pde">Ich danke Ihnen für Ihre Unterstützung.</div><div class="plat">[ихь ДАН-кэ ИИ-нэн фюа ИИ-рэ УН-та-штюц-унг]</div><div class="pru">Благодарю вас за поддержку.</div><div class="pw">Управление: danken + Dativ кому, für + Akkusativ за что. Вежливее банального Vielen Dank.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Sehr gern, dafür bin ich ja da.</div><div class="l"><b>—</b> Trotzdem — vielen Dank.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="19" data-o="phr">🔊 вслух</button><div class="pde">Herzlichen Dank für Ihre Mühe.</div><div class="plat">[ХЭРЦ-ли-хьэн ДАНК фюа ИИ-рэ МЮЮ-э]</div><div class="pru">Сердечно благодарю за ваши хлопоты.</div><div class="pw">Mühe значит потраченные усилия. Говоришь, когда человек реально повозился ради тебя.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Das war doch keine Mühe.</div><div class="l"><b>—</b> Doch, das weiß ich zu schätzen.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="20" data-o="phr">🔊 вслух</button><div class="pde">Vielen Dank für Ihr Verständnis.</div><div class="plat">[ФИИ-лэн ДАНК фюа ИА фэа-ШТЭНТ-нис]</div><div class="pru">Спасибо за понимание.</div><div class="pw">Золотая концовка письма-извинения. Благодаришь заранее за то, что человек не будет злиться.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Kein Problem, das kann passieren.</div><div class="l"><b>—</b> Danke, das freut mich zu hören.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="21" data-o="phr">🔊 вслух</button><div class="pde">Vielen Dank im Voraus.</div><div class="plat">[ФИИ-лэн ДАНК им фо-РАУС]</div><div class="pru">Заранее спасибо.</div><div class="pw">Стандартная концовка письма с просьбой. Пишется всегда, когда о чём-то просишь.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Ich melde mich bis Freitag.</div><div class="l"><b>—</b> Perfekt, vielen Dank im Voraus.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="22" data-o="phr">🔊 вслух</button><div class="pde">Entschuldigen Sie bitte die Verspätung.</div><div class="plat">[энт-ШУЛЬ-ди-гэн зи БИ-тэ ди фэа-ШПЭЭ-тунг]</div><div class="pru">Извините за опоздание.</div><div class="pw">Опоздал — скажи сразу и коротко, без длинных объяснений. Немцы ценят признание факта.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Kein Problem, wir haben gerade erst angefangen.</div><div class="l"><b>—</b> Trotzdem, es tut mir leid.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="23" data-o="phr">🔊 вслух</button><div class="pde">Das tut mir leid.</div><div class="plat">[дас тут миа ЛАЙТ]</div><div class="pru">Мне жаль / Сожалею.</div><div class="pw">Двойного назначения: и извинение за свой промах, и сочувствие чужой беде.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Meine Mutter liegt im Krankenhaus.</div><div class="l"><b>—</b> Oh, das tut mir leid.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="24" data-o="phr">🔊 вслух</button><div class="pde">Ich bitte um Entschuldigung.</div><div class="plat">[ихь БИ-тэ ум энт-ШУЛЬ-ди-гунг]</div><div class="pru">Прошу прощения.</div><div class="pw">Формальнее, чем Entschuldigung. Для письма и серьёзных ситуаций. Снова bitten um + Akk.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Das ist schon in Ordnung.</div><div class="l"><b>—</b> Ich werde besser aufpassen.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="25" data-o="phr">🔊 вслух</button><div class="pde">Vielen Dank für Ihre Geduld.</div><div class="plat">[ФИИ-лэн ДАНК фюа ИИ-рэ гэ-ДУЛЬТ]</div><div class="pru">Спасибо за терпение.</div><div class="pw">Когда человек долго ждал: в очереди, ответа на письмо, решения вопроса.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Gern, ich hatte ja Zeit.</div><div class="l"><b>—</b> Trotzdem hat es länger gedauert als geplant.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="26" data-o="phr">🔊 вслух</button><div class="pde">Ich weiß das sehr zu schätzen.</div><div class="plat">[ихь вайс дас зэа цу ШЭ-цэн]</div><div class="pru">Я это очень ценю.</div><div class="pw">Сильнее обычного спасибо. Конструкция wissen … zu + Infinitiv — уровень C1, и слышно.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Ich helfe doch gern.</div><div class="l"><b>—</b> Ich weiß das wirklich sehr zu schätzen.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="27" data-o="phr">🔊 вслух</button><div class="pde">Danke, dass Sie sich die Zeit genommen haben.</div><div class="plat">[ДАН-кэ, дас зи зихь ди ЦАЙТ гэ-НО-мэн ХАА-бэн]</div><div class="pru">Спасибо, что нашли время.</div><div class="pw">Идеальная концовка собеседования или разговора с занятым человеком.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Sehr gern, es war ein gutes Gespräch.</div><div class="l"><b>—</b> Das fand ich auch. Auf Wiedersehen.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="28" data-o="phr">🔊 вслух</button><div class="pde">Das ist sehr nett von Ihnen.</div><div class="plat">[дас ист зэа НЭТ фон ИИ-нэн]</div><div class="pru">Это очень мило с вашей стороны.</div><div class="pw">Тёплая реакция на любую услугу. Годится и с соседями, и в магазине.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Ich bringe Ihnen das Paket nach oben.</div><div class="l"><b>—</b> Oh, das ist sehr nett von Ihnen.</div></div></div><div class="grp" style="color:#b98ce0">Своё мнение · 9</div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="29" data-o="phr">🔊 вслух</button><div class="pde">Meiner Meinung nach …</div><div class="plat">[МАЙ-на МАЙ-нунг наах]</div><div class="pru">По моему мнению …</div><div class="pw">Базовая формула. Внимание на порядок слов: после неё сразу идёт глагол — Meiner Meinung nach IST das falsch.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Was denken Sie über Homeoffice?</div><div class="l"><b>—</b> Meiner Meinung nach ist das eine gute Lösung.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="30" data-o="phr">🔊 вслух</button><div class="pde">Ich bin der Meinung, dass …</div><div class="plat">[ихь бин дэа МАЙ-нунг, дас]</div><div class="pru">Я придерживаюсь мнения, что …</div><div class="pw">Чуть весомее предыдущей. После dass глагол улетает в конец.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Und warum?</div><div class="l"><b>—</b> Ich bin der Meinung, dass man zu Hause konzentrierter arbeitet.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="31" data-o="phr">🔊 вслух</button><div class="pde">Aus meiner Sicht …</div><div class="plat">[аус МАЙ-на ЗИХЬТ]</div><div class="pru">С моей точки зрения …</div><div class="pw">Хорошая замена, когда Meinung уже звучало дважды. Экзаменатор считает разнообразие.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Sehen das alle so?</div><div class="l"><b>—</b> Aus meiner Sicht überwiegen die Vorteile.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="32" data-o="phr">🔊 вслух</button><div class="pde">Ich halte es für sinnvoll, …</div><div class="plat">[ихь ХАЛЬ-тэ эс фюа ЗИН-фоль]</div><div class="pru">Я считаю разумным …</div><div class="pw">Тренирует halten für + Akkusativ — «считать чем-то». Не путать с halten von — «думать о».</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Was schlagen Sie vor?</div><div class="l"><b>—</b> Ich halte es für sinnvoll, zuerst das Team zu fragen.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="33" data-o="phr">🔊 вслух</button><div class="pde">Meiner Erfahrung nach …</div><div class="plat">[МАЙ-на эа-ФАА-рунг наах]</div><div class="pru">По моему опыту …</div><div class="pw">Сильнее мнения: опираешься не на догадку, а на прожитое. На Sprechen это ценят.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Funktioniert das wirklich?</div><div class="l"><b>—</b> Meiner Erfahrung nach ja, wenn alle mitmachen.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="34" data-o="phr">🔊 вслух</button><div class="pde">Ich bin davon überzeugt, dass …</div><div class="plat">[ихь бин да-ФОН юю-ба-ЦОЙКТ, дас]</div><div class="pru">Я убеждён, что …</div><div class="pw">Самая сильная форма. Заодно глагол с управлением: überzeugt sein von + Dativ.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Das klingt sehr entschieden.</div><div class="l"><b>—</b> Ich bin davon überzeugt, dass sich das lohnt.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="35" data-o="phr">🔊 вслух</button><div class="pde">Persönlich würde ich sagen, dass …</div><div class="plat">[пэа-ЗЁЁН-лихь ВЮР-дэ ихь ЗАА-гэн, дас]</div><div class="pru">Лично я бы сказал, что …</div><div class="pw">Konjunktiv II делает мнение мягким и осторожным. Полезно, когда тема спорная.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Und wenn die Kollegen anders denken?</div><div class="l"><b>—</b> Persönlich würde ich sagen, dass beide Wege möglich sind.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="36" data-o="phr">🔊 вслух</button><div class="pde">Es kommt darauf an, ob …</div><div class="plat">[эс комт да-РАУФ ан, оп]</div><div class="pru">Всё зависит от того, …</div><div class="pw">Спасает, когда однозначного ответа нет. И это твой глагол из первой иконки: ankommen auf + Akk.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Ist Schichtarbeit gut oder schlecht?</div><div class="l"><b>—</b> Es kommt darauf an, ob man sich daran gewöhnt.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="37" data-o="phr">🔊 вслух</button><div class="pde">Einerseits …, andererseits …</div><div class="plat">[АЙ-на-зайтс, АН-да-ра-зайтс]</div><div class="pru">С одной стороны …, с другой …</div><div class="pw">Каркас взвешенного ответа. На Sprechen Teil 3 почти обязателен — показывает, что видишь обе стороны.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Wie stehen Sie zu Überstunden?</div><div class="l"><b>—</b> Einerseits verdient man mehr, andererseits leidet die Familie.</div></div></div><div class="grp" style="color:#e8b04b">Согласие и несогласие · 9</div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="38" data-o="phr">🔊 вслух</button><div class="pde">Da stimme ich Ihnen völlig zu.</div><div class="plat">[да ШТИ-мэ ихь ИИ-нэн ФЁЛЬ-лихь цу]</div><div class="pru">Здесь я с вами полностью согласен.</div><div class="pw">zustimmen требует Dativ: ich stimme IHNEN zu. Приставка zu улетает в конец.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Ohne gute Kommunikation geht gar nichts.</div><div class="l"><b>—</b> Da stimme ich Ihnen völlig zu.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="39" data-o="phr">🔊 вслух</button><div class="pde">Das sehe ich genauso.</div><div class="plat">[дас ЗЭЭ-э ихь гэ-НАУ-зо]</div><div class="pru">Я вижу это точно так же.</div><div class="pw">Короткое живое согласие. Разговорнее, чем zustimmen, и звучит естественно.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Pünktlichkeit ist hier sehr wichtig.</div><div class="l"><b>—</b> Das sehe ich genauso.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="40" data-o="phr">🔊 вслух</button><div class="pde">Da haben Sie recht.</div><div class="plat">[да ХАА-бэн зи РЭХЬТ]</div><div class="pru">Тут вы правы.</div><div class="pw">recht haben пишется без артикля. Признать правоту собеседника — сильный ход, не слабость.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Am Anfang ist die Sprache das größte Hindernis.</div><div class="l"><b>—</b> Da haben Sie recht.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="41" data-o="phr">🔊 вслух</button><div class="pde">Das stimmt, aber …</div><div class="plat">[дас ШТИМТ, АА-ба]</div><div class="pru">Это верно, но …</div><div class="pw">Приём «сначала согласись, потом возрази». Разговор не превращается в спор.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Homeoffice spart Zeit.</div><div class="l"><b>—</b> Das stimmt, aber der Kontakt zum Team leidet.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="42" data-o="phr">🔊 вслух</button><div class="pde">Ich bin mir da nicht so sicher.</div><div class="plat">[ихь бин миа да нихьт зо ЗИ-хьа]</div><div class="pru">Я в этом не очень уверен.</div><div class="pw">Мягчайшее несогласие. Не отрицаешь — сомневаешься. Дверь для разговора остаётся открытой.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Jeder kann das in zwei Wochen lernen.</div><div class="l"><b>—</b> Ich bin mir da nicht so sicher.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="43" data-o="phr">🔊 вслух</button><div class="pde">Das sehe ich etwas anders.</div><div class="plat">[дас ЗЭЭ-э ихь ЭТ-вас АН-дас]</div><div class="pru">Я смотрю на это несколько иначе.</div><div class="pw">Слово etwas работает как подушка: не «совсем иначе», а «немного». Вежливо и уверенно одновременно.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Überstunden gehören einfach dazu.</div><div class="l"><b>—</b> Das sehe ich etwas anders.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="44" data-o="phr">🔊 вслух</button><div class="pde">Ich kann Ihnen leider nicht zustimmen.</div><div class="plat">[ихь кан ИИ-нэн ЛАЙ-да нихьт ЦУ-шти-мэн]</div><div class="pru">К сожалению, не могу с вами согласиться.</div><div class="pw">Прямое, но всё ещё вежливое несогласие. Слово leider обязательно — без него звучит резко.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Man braucht keine Weiterbildung.</div><div class="l"><b>—</b> Ich kann Ihnen leider nicht zustimmen.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="45" data-o="phr">🔊 вслух</button><div class="pde">Da muss ich widersprechen.</div><div class="plat">[да мус ихь ви-да-ШПРЭ-хьэн]</div><div class="pru">Здесь я вынужден возразить.</div><div class="pw">Сильное возражение для дискуссии. widersprechen тоже требует Dativ.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Erfahrung zählt mehr als Ausbildung.</div><div class="l"><b>—</b> Da muss ich widersprechen — beides gehört zusammen.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="46" data-o="phr">🔊 вслух</button><div class="pde">Im Großen und Ganzen ja, aber …</div><div class="plat">[им ГРОО-сэн унт ГАН-цэн йаа, АА-ба]</div><div class="pru">В целом да, но …</div><div class="pw">Частичное согласие одной формулой. Очень взрослое звучание для B2.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Digitalisierung macht alles einfacher.</div><div class="l"><b>—</b> Im Großen und Ganzen ja, aber nicht für alle.</div></div></div><div class="grp" style="color:#4fc4c4">Вопрос собеседнику · 8</div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="47" data-o="phr">🔊 вслух</button><div class="pde">Was hältst du davon? / Was halten Sie davon?</div><div class="plat">[вас ХЭЛЬТСТ ду да-ФОН / вас ХАЛЬ-тэн зи да-ФОН]</div><div class="pru">Что ты об этом думаешь? / Что вы об этом думаете?</div><div class="pw">Ключевая фраза и для экзамена, и для жизни. halten VON + Dativ — думать о. Не путать с halten FÜR — считать кем-то.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Wir könnten das Treffen online machen. Was hältst du davon?</div><div class="l"><b>—</b> Gute Idee, das spart allen die Fahrt.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="48" data-o="phr">🔊 вслух</button><div class="pde">Wie siehst du das? / Wie sehen Sie das?</div><div class="plat">[ви ЗИИСТ ду дас / ви ЗЭЭ-эн зи дас]</div><div class="pru">Как ты на это смотришь?</div><div class="pw">Короче и живее предыдущей. На Sprechen Teil 3 обязательно нужно спрашивать партнёра — за это дают баллы.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Ich finde den Vorschlag gut. Wie siehst du das?</div><div class="l"><b>—</b> Ich bin auch dafür.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="49" data-o="phr">🔊 вслух</button><div class="pde">Was meinst du dazu?</div><div class="plat">[вас МАЙНСТ ду да-ЦУ]</div><div class="pru">Что скажешь на это?</div><div class="pw">Самая разговорная из семьи. Для коллег и знакомых, не для официального письма.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Der Chef will die Pausen kürzen. Was meinst du dazu?</div><div class="l"><b>—</b> Ehrlich gesagt finde ich das nicht in Ordnung.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="50" data-o="phr">🔊 вслух</button><div class="pde">Hast du damit Erfahrung?</div><div class="plat">[хаст ду да-МИТ эа-ФАА-рунг]</div><div class="pru">У тебя есть с этим опыт?</div><div class="pw">Отличный ход: передаёшь слово собеседнику и одновременно узнаёшь полезное. Разговор оживает.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Ich überlege, eine Weiterbildung zu machen. Hast du damit Erfahrung?</div><div class="l"><b>—</b> Ja, ich habe letztes Jahr eine gemacht.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="51" data-o="phr">🔊 вслух</button><div class="pde">Wie läuft das bei euch?</div><div class="plat">[ви ЛОЙФТ дас бай ойхь]</div><div class="pru">А как это устроено у вас?</div><div class="pw">Живая бытовая фраза — про фирму, отдел, семью. Мгновенно превращает монолог в диалог.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Bei uns gibt es feste Schichten. Wie läuft das bei euch?</div><div class="l"><b>—</b> Wir können die Zeiten selbst wählen.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="52" data-o="phr">🔊 вслух</button><div class="pde">Siehst du das auch so?</div><div class="plat">[ЗИИСТ ду дас аух зо]</div><div class="pru">Ты тоже так считаешь?</div><div class="pw">Проверяешь, на одной ли вы волне. Полезно в середине аргумента.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Ohne Absprache geht das schief. Siehst du das auch so?</div><div class="l"><b>—</b> Absolut.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="53" data-o="phr">🔊 вслух</button><div class="pde">Und was sagst du dazu?</div><div class="plat">[унт вас ЗАКСТ ду да-ЦУ]</div><div class="pru">А ты что на это скажешь?</div><div class="pw">Простейший способ передать ход. Если на экзамене повисла пауза — говори это.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Ich habe meine Meinung gesagt. Und was sagst du dazu?</div><div class="l"><b>—</b> Ich sehe da noch einen anderen Punkt.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="54" data-o="phr">🔊 вслух</button><div class="pde">Wäre das für dich in Ordnung?</div><div class="plat">[ВЭЭ-рэ дас фюа дихь ин ОРД-нунг]</div><div class="pru">Тебя бы это устроило?</div><div class="pw">Согласование договорённости. Konjunktiv II делает предложение необязывающим.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Ich könnte am Freitag für dich einspringen. Wäre das für dich in Ordnung?</div><div class="l"><b>—</b> Ja, das wäre super.</div></div></div><div class="grp" style="color:#e0845a">Быт в Дрездене · 8</div><div class="p" style="border-left-color:#e0845a"><button class="speak" data-p="55" data-o="phr">🔊 вслух</button><div class="pde">Ich hätte gern …</div><div class="plat">[ихь ХЭ-тэ гэрн]</div><div class="pru">Я бы хотел …</div><div class="pw">Стандарт в магазине, пекарне, кафе. Ich will звучит грубо, ich hätte gern — вежливо.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Was darf es sein?</div><div class="l"><b>—</b> Ich hätte gern zwei Brötchen, bitte.</div></div></div><div class="p" style="border-left-color:#e0845a"><button class="speak" data-p="56" data-o="phr">🔊 вслух</button><div class="pde">Können Sie mir sagen, wo … ist?</div><div class="plat">[КЁ-нэн зи миа ЗАА-гэн, во … ист]</div><div class="pru">Не подскажете, где находится …?</div><div class="pw">Придаточное с wo: глагол уходит в конец. Вежливее, чем просто Wo ist …?</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Können Sie mir sagen, wo die Apotheke ist?</div><div class="l"><b>—</b> Ja, gleich um die Ecke rechts.</div></div></div><div class="p" style="border-left-color:#e0845a"><button class="speak" data-p="57" data-o="phr">🔊 вслух</button><div class="pde">Ich möchte einen Termin vereinbaren.</div><div class="plat">[ихь МЁХЬ-тэ АЙ-нэн ТЭР-мин фэа-АЙН-баа-рэн]</div><div class="pru">Я хотел бы записаться на приём.</div><div class="pw">Врач, ведомство, парикмахер. Первая фраза телефонного разговора в Германии.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Gern. Waren Sie schon einmal bei uns?</div><div class="l"><b>—</b> Nein, ich bin neu in Dresden.</div></div></div><div class="p" style="border-left-color:#e0845a"><button class="speak" data-p="58" data-o="phr">🔊 вслух</button><div class="pde">Wo muss ich mich melden?</div><div class="plat">[во мус ихь михь МЭЛЬ-дэн]</div><div class="pru">Куда мне обратиться?</div><div class="pw">Спасает в любом учреждении, когда не знаешь, к какому окну идти.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Am Empfang im Erdgeschoss.</div><div class="l"><b>—</b> Vielen Dank.</div></div></div><div class="p" style="border-left-color:#e0845a"><button class="speak" data-p="59" data-o="phr">🔊 вслух</button><div class="pde">Ich bin neu hier — könnten Sie mir kurz helfen?</div><div class="plat">[ихь бин НОЙ хиа — КЁН-тэн зи миа курц ХЭЛЬ-фэн]</div><div class="pru">Я здесь новенький — не поможете?</div><div class="pw">Честно объясняет, почему ты чего-то не знаешь. Люди почти всегда включаются и помогают.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Natürlich, was brauchen Sie?</div><div class="l"><b>—</b> Ich weiß nicht, wo ich das Formular bekomme.</div></div></div><div class="p" style="border-left-color:#e0845a"><button class="speak" data-p="60" data-o="phr">🔊 вслух</button><div class="pde">Können Sie mir das bitte aufschreiben?</div><div class="plat">[КЁ-нэн зи миа дас БИ-тэ АУФ-шрай-бэн]</div><div class="pru">Можете мне это записать?</div><div class="pw">Спасение, когда на слух не разбираешь адрес, дату или название. Записанное потом переведёшь.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Ja klar, haben Sie einen Stift?</div><div class="l"><b>—</b> Hier bitte.</div></div></div><div class="p" style="border-left-color:#e0845a"><button class="speak" data-p="61" data-o="phr">🔊 вслух</button><div class="pde">Wie viel macht das?</div><div class="plat">[ви фииль махт дас]</div><div class="pru">Сколько с меня?</div><div class="pw">Живой разговорный вариант вместо книжного Wie viel kostet das?</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Das macht acht Euro fünfzig.</div><div class="l"><b>—</b> Bitte sehr.</div></div></div><div class="p" style="border-left-color:#e0845a"><button class="speak" data-p="62" data-o="phr">🔊 вслух</button><div class="pde">Ist hier noch frei?</div><div class="plat">[ист хиа нох ФРАЙ]</div><div class="pru">Здесь свободно?</div><div class="pw">В кафе, в поезде, в аудитории на курсе. Три слова, а без них не сядешь.</div><div class="dia"><div class="t">как это звучит живьём</div><div class="l"><b>—</b> Ja, bitte, setzen Sie sich.</div><div class="l"><b>—</b> Danke schön.</div></div></div></div>
+  </div>
+
+  <div id="mod-wrt">
+    <div class="chips" id="chips2"><div class="chip on" style="background: rgb(232, 176, 75); border-color: rgb(232, 176, 75);">Каркас доклада</div><div class="chip on" style="background: rgb(90, 169, 230); border-color: rgb(90, 169, 230);">Работа и условия</div><div class="chip on" style="background: rgb(95, 184, 122); border-color: rgb(95, 184, 122);">Поиск работы</div><div class="chip on" style="background: rgb(79, 196, 196); border-color: rgb(79, 196, 196);">Продукт и бизнес-идея</div><div class="chip on" style="background: rgb(185, 140, 224); border-color: rgb(185, 140, 224);">Аргументация письма</div><div class="chip on" style="background: rgb(217, 112, 79); border-color: rgb(217, 112, 79);">Ответ на жалобу</div></div>
+    <div class="count" id="cnt2">133 из 133</div>
+    <div id="list2"><div class="grp" style="color:#e8b04b">Каркас доклада · 20</div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="0" data-o="wrt">🔊 вслух</button><div class="pde">heutzutage</div><div class="plat">[ХОЙТ-цу-таа-гэ]</div><div class="pru">в наши дни, сегодня</div><div class="dia"><div class="t">в предложении</div><div class="l">Heutzutage arbeiten viele Menschen im Homeoffice.</div><div class="l ru">В наши дни многие работают из дома.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="1" data-o="wrt">🔊 вслух</button><div class="pde">heiß diskutiert werden</div><div class="plat">[хайс дис-ку-ТИИРТ ВЭА-дэн]</div><div class="pru">горячо обсуждаться</div><div class="dia"><div class="t">в предложении</div><div class="l">Dieses Thema wird zurzeit heiß diskutiert.</div><div class="l ru">Эта тема сейчас горячо обсуждается.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="2" data-o="wrt">🔊 вслух</button><div class="pde">aus diesem Grund</div><div class="plat">[аус ДИИ-зэм ГРУНТ]</div><div class="pru">по этой причине</div><div class="dia"><div class="t">в предложении</div><div class="l">Aus diesem Grund habe ich dieses Thema gewählt.</div><div class="l ru">По этой причине я выбрал эту тему.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="3" data-o="wrt">🔊 вслух</button><div class="pde">etw. aussuchen</div><div class="plat">[АУС-зуу-хэн]</div><div class="pru">выбирать, подбирать</div><div class="dia"><div class="t">в предложении</div><div class="l">Von den beiden Themen habe ich mir dieses ausgesucht.</div><div class="l ru">Из двух тем я выбрал себе эту.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="4" data-o="wrt">🔊 вслух</button><div class="pde">Was mich betrifft, …</div><div class="plat">[вас михь бэ-ТРИФТ]</div><div class="pru">что касается меня, …</div><div class="dia"><div class="t">в предложении</div><div class="l">Was mich betrifft, ist ein gutes Team am wichtigsten.</div><div class="l ru">Что касается меня, важнее всего хорошая команда.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="5" data-o="wrt">🔊 вслух</button><div class="pde">Es gibt verschiedene Möglichkeiten, wie …</div><div class="plat">[эс гипт фэа-ШИИ-дэ-нэ МЁЁК-лихь-кай-тэн, ви]</div><div class="pru">есть разные варианты, как …</div><div class="dia"><div class="t">в предложении</div><div class="l">Es gibt verschiedene Möglichkeiten, wie man das lösen kann.</div><div class="l ru">Есть разные варианты, как это можно решить.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="6" data-o="wrt">🔊 вслух</button><div class="pde">auf etw. achten (Akk)</div><div class="plat">[АУФ ЭТ-вас АХ-тэн]</div><div class="pru">обращать внимание на что-то</div><div class="dia"><div class="t">в предложении</div><div class="l">Man kann auf das Gehalt achten.</div><div class="l ru">Можно обращать внимание на зарплату.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="7" data-o="wrt">🔊 вслух</button><div class="pde">Wert legen auf + Akk</div><div class="plat">[ВЭАТ ЛЭЭ-гэн ауф]</div><div class="pru">придавать значение чему-то</div><div class="dia"><div class="t">в предложении</div><div class="l">Ich lege großen Wert auf ein gutes Betriebsklima.</div><div class="l ru">Я придаю большое значение хорошей атмосфере в коллективе.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="8" data-o="wrt">🔊 вслух</button><div class="pde">Es kann sein, dass …</div><div class="plat">[эс кан ЗАЙН, дас]</div><div class="pru">может быть, что …</div><div class="dia"><div class="t">в предложении</div><div class="l">Es kann sein, dass damit auch Nachteile verbunden sind.</div><div class="l ru">Может быть, что с этим связаны и минусы.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="9" data-o="wrt">🔊 вслух</button><div class="pde">nämlich</div><div class="plat">[НЭЭМ-лихь]</div><div class="pru">а именно</div><div class="dia"><div class="t">в предложении</div><div class="l">Es gibt einen Nachteil, nämlich viele Überstunden.</div><div class="l ru">Есть один минус, а именно — много переработок.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="10" data-o="wrt">🔊 вслух</button><div class="pde">einhergehen mit + Dat</div><div class="plat">[айн-ХЭЭА-гее-эн мит]</div><div class="pru">идти рука об руку с чем-то</div><div class="dia"><div class="t">в предложении</div><div class="l">Gute Bezahlung geht oft mit Überstunden einher.</div><div class="l ru">Хорошая оплата часто идёт вместе с переработками.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="11" data-o="wrt">🔊 вслух</button><div class="pde">ein erheblicher Nachteil</div><div class="plat">[айн эа-ХЭЭП-ли-хьа НААХ-тайль]</div><div class="pru">существенный недостаток</div><div class="dia"><div class="t">в предложении</div><div class="l">Trotzdem gibt es einen erheblichen Nachteil.</div><div class="l ru">Тем не менее есть существенный недостаток.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="12" data-o="wrt">🔊 вслух</button><div class="pde">Zusammenfassend lässt sich feststellen, dass …</div><div class="plat">[цу-ЗА-мэн-фа-сэнт лэст зихь ФЭСТ-ште-лэн, дас]</div><div class="pru">подводя итог, можно констатировать, что …</div><div class="dia"><div class="t">в предложении</div><div class="l">Zusammenfassend lässt sich feststellen, dass beide Wege möglich sind.</div><div class="l ru">Подводя итог, можно констатировать, что возможны оба пути.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="13" data-o="wrt">🔊 вслух</button><div class="pde">die Vorteile überwiegen die Nachteile</div><div class="plat">[ди ФОА-тай-лэ юю-ба-ВИИ-гэн ди НААХ-тай-лэ]</div><div class="pru">плюсы перевешивают минусы</div><div class="dia"><div class="t">в предложении</div><div class="l">Insgesamt überwiegen die Vorteile die Nachteile.</div><div class="l ru">В целом плюсы перевешивают минусы.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="14" data-o="wrt">🔊 вслух</button><div class="pde">sich nicht voneinander trennen lassen</div><div class="plat">[зихь нихьт фон-айн-АН-да ТРЭ-нэн ЛА-сэн]</div><div class="pru">быть неотделимым друг от друга</div><div class="dia"><div class="t">в предложении</div><div class="l">Beides lässt sich nicht voneinander trennen.</div><div class="l ru">Одно от другого не отделить.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="15" data-o="wrt">🔊 вслух</button><div class="pde">Kompromisse eingehen</div><div class="plat">[ком-про-МИ-сэ АЙН-гее-эн]</div><div class="pru">идти на компромиссы (Duden: eingehen, а не machen)</div><div class="dia"><div class="t">в предложении</div><div class="l">Jeder muss bereit sein, Kompromisse einzugehen.</div><div class="l ru">Каждый должен быть готов идти на компромиссы.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="16" data-o="wrt">🔊 вслух</button><div class="pde">Jeder muss für sich die beste Lösung finden.</div><div class="plat">[ЙЭЭ-да мус фюа зихь ди БЭС-тэ ЛЁЁ-зунг ФИН-дэн]</div><div class="pru">Каждый должен найти для себя лучшее решение.</div><div class="dia"><div class="t">в предложении</div><div class="l">Es gibt keinen Königsweg — jeder muss für sich die beste Lösung finden.</div><div class="l ru">Единого рецепта нет — каждый должен найти для себя лучшее решение.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="17" data-o="wrt">🔊 вслух</button><div class="pde">Vielen Dank für Ihre Aufmerksamkeit.</div><div class="plat">[ФИИ-лэн ДАНК фюа ИИ-рэ АУФ-мэак-заам-кайт]</div><div class="pru">Большое спасибо за внимание. (короче и чище, чем «fürs Zuhören und die Aufmerksamkeit» — там смысл дублируется)</div><div class="dia"><div class="t">в предложении</div><div class="l">Das ist das Ende meines Vortrags. Vielen Dank für Ihre Aufmerksamkeit.</div><div class="l ru">На этом мой доклад окончен. Большое спасибо за внимание.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="18" data-o="wrt">🔊 вслух</button><div class="pde">die Qual der Wahl haben</div><div class="plat">[ди КВААЛЬ дэа ВААЛЬ ХАА-бэн]</div><div class="pru">мучиться от избытка выбора</div><div class="dia"><div class="t">в предложении</div><div class="l">Bei so vielen Angeboten hat man die Qual der Wahl.</div><div class="l ru">При таком количестве предложений глаза разбегаются.</div></div></div><div class="p" style="border-left-color:#e8b04b"><button class="speak" data-p="19" data-o="wrt">🔊 вслух</button><div class="pde">darüber hinaus</div><div class="plat">[да-РЮЮ-ба хи-НАУС]</div><div class="pru">кроме того, сверх того</div><div class="dia"><div class="t">в предложении</div><div class="l">Darüber hinaus spart man viel Zeit.</div><div class="l ru">Кроме того, экономится много времени.</div></div></div><div class="grp" style="color:#5aa9e6">Работа и условия · 28</div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="20" data-o="wrt">🔊 вслух</button><div class="pde">der Arbeitgeber, -</div><div class="plat">[дэа АР-байт-гее-ба]</div><div class="pru">работодатель</div><div class="dia"><div class="t">в предложении</div><div class="l">Ich suche einen zuverlässigen Arbeitgeber.</div><div class="l ru">Я ищу надёжного работодателя.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="21" data-o="wrt">🔊 вслух</button><div class="pde">das Betriebsklima</div><div class="plat">[дас бэ-ТРИИПС-клии-ма]</div><div class="pru">атмосфера в коллективе</div><div class="dia"><div class="t">в предложении</div><div class="l">Das Betriebsklima ist bei uns sehr angenehm.</div><div class="l ru">Атмосфера в коллективе у нас очень приятная.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="22" data-o="wrt">🔊 вслух</button><div class="pde">flache Hierarchien</div><div class="plat">[ФЛА-хэ хи-э-раа-ХЬИИ-эн]</div><div class="pru">плоские иерархии</div><div class="dia"><div class="t">в предложении</div><div class="l">In Start-ups gibt es meist flache Hierarchien.</div><div class="l ru">В стартапах обычно плоские иерархии.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="23" data-o="wrt">🔊 вслух</button><div class="pde">das Gehalt, ¨-er</div><div class="plat">[дас гэ-ХАЛЬТ]</div><div class="pru">оклад, зарплата (служащего)</div><div class="dia"><div class="t">в предложении</div><div class="l">Ein hohes Gehalt ist für mich besonders wichtig.</div><div class="l ru">Высокий оклад для меня особенно важен.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="24" data-o="wrt">🔊 вслух</button><div class="pde">die Bezahlung</div><div class="plat">[ди бэ-ЦАА-лунг]</div><div class="pru">оплата труда</div><div class="dia"><div class="t">в предложении</div><div class="l">Die Bezahlung ist in dieser Branche gut.</div><div class="l ru">Оплата в этой отрасли хорошая.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="25" data-o="wrt">🔊 вслух</button><div class="pde">das Lohnniveau</div><div class="plat">[дас ЛООН-ни-воо]</div><div class="pru">уровень оплаты труда</div><div class="dia"><div class="t">в предложении</div><div class="l">Mir gefällt das hohe Lohnniveau in diesem Bereich.</div><div class="l ru">Мне нравится высокий уровень оплаты в этой сфере.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="26" data-o="wrt">🔊 вслух</button><div class="pde">der Arbeitsweg, -e</div><div class="plat">[дэа АР-байтс-веек]</div><div class="pru">дорога на работу</div><div class="dia"><div class="t">в предложении</div><div class="l">Ein kurzer Arbeitsweg spart jeden Tag eine Stunde.</div><div class="l ru">Короткая дорога на работу экономит час в день.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="27" data-o="wrt">🔊 вслух</button><div class="pde">das Arbeitsumfeld</div><div class="plat">[дас АР-байтс-ум-фэльт]</div><div class="pru">рабочая среда, окружение</div><div class="dia"><div class="t">в предложении</div><div class="l">Man kann ein gutes Arbeitsumfeld aktiv gestalten.</div><div class="l ru">Хорошую рабочую среду можно активно создавать.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="28" data-o="wrt">🔊 вслух</button><div class="pde">unregelmäßige Arbeitszeiten</div><div class="plat">[УН-рее-гэль-мээ-си-гэ АР-байтс-цай-тэн]</div><div class="pru">нерегулярный график</div><div class="dia"><div class="t">в предложении</div><div class="l">Er hat unregelmäßige Arbeitszeiten, zum Teil nachts.</div><div class="l ru">У него нерегулярный график, частично ночью.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="29" data-o="wrt">🔊 вслух</button><div class="pde">sich anpassen an + Akk</div><div class="plat">[зихь АН-па-сэн ан]</div><div class="pru">приспосабливаться к чему-то</div><div class="dia"><div class="t">в предложении</div><div class="l">Man muss sich an andere Zeitzonen anpassen.</div><div class="l ru">Приходится подстраиваться под другие часовые пояса.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="30" data-o="wrt">🔊 вслух</button><div class="pde">die Zeitzone, -n</div><div class="plat">[ди ЦАЙТ-цоо-нэ]</div><div class="pru">часовой пояс</div><div class="dia"><div class="t">в предложении</div><div class="l">Das Team arbeitet in drei Zeitzonen.</div><div class="l ru">Команда работает в трёх часовых поясах.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="31" data-o="wrt">🔊 вслух</button><div class="pde">mitten in der Nacht</div><div class="plat">[МИ-тэн ин дэа НАХТ]</div><div class="pru">посреди ночи</div><div class="dia"><div class="t">в предложении</div><div class="l">Manche Meetings finden mitten in der Nacht statt.</div><div class="l ru">Некоторые созвоны проходят посреди ночи.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="32" data-o="wrt">🔊 вслух</button><div class="pde">zielstrebig</div><div class="plat">[ЦИИЛЬ-штрее-бихь]</div><div class="pru">целеустремлённый</div><div class="dia"><div class="t">в предложении</div><div class="l">Seine Kollegen sind alle sehr zielstrebig.</div><div class="l ru">Его коллеги все очень целеустремлённые.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="33" data-o="wrt">🔊 вслух</button><div class="pde">der Anhänger, - / die Anhängerin</div><div class="plat">[дэа АН-хэн-га]</div><div class="pru">сторонник, приверженец</div><div class="dia"><div class="t">в предложении</div><div class="l">Er ist ein absoluter Anhänger neuer Technologien.</div><div class="l ru">Он абсолютный приверженец новых технологий.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="34" data-o="wrt">🔊 вслух</button><div class="pde">beeindrucken</div><div class="plat">[бэ-АЙН-дру-кэн]</div><div class="pru">впечатлять</div><div class="dia"><div class="t">в предложении</div><div class="l">Besonders beeindrucken mich seine Arbeitskollegen.</div><div class="l ru">Особенно впечатляют меня его коллеги.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="35" data-o="wrt">🔊 вслух</button><div class="pde">das Vorbild, -er</div><div class="plat">[дас ФОА-бильт]</div><div class="pru">образец, пример для подражания</div><div class="dia"><div class="t">в предложении</div><div class="l">Mein älterer Bruder ist mein Vorbild.</div><div class="l ru">Мой старший брат — мой пример.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="36" data-o="wrt">🔊 вслух</button><div class="pde">das Umfeld</div><div class="plat">[дас УМ-фэльт]</div><div class="pru">окружение, среда</div><div class="dia"><div class="t">в предложении</div><div class="l">Eine Person aus meinem Umfeld hat mich stark beeinflusst.</div><div class="l ru">Человек из моего окружения сильно на меня повлиял.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="37" data-o="wrt">🔊 вслух</button><div class="pde">beeinflussen</div><div class="plat">[бэ-АЙН-флу-сэн]</div><div class="pru">влиять на что-то (Akk, без предлога!)</div><div class="dia"><div class="t">в предложении</div><div class="l">Das hat meine Berufswahl stark beeinflusst.</div><div class="l ru">Это сильно повлияло на мой выбор профессии.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="38" data-o="wrt">🔊 вслух</button><div class="pde">die Berufswahl</div><div class="plat">[ди бэ-РУУФС-вааль]</div><div class="pru">выбор профессии</div><div class="dia"><div class="t">в предложении</div><div class="l">Bei der Berufswahl spielt das Gehalt eine Rolle.</div><div class="l ru">При выборе профессии зарплата играет роль.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="39" data-o="wrt">🔊 вслух</button><div class="pde">die berufliche Entwicklung</div><div class="plat">[ди бэ-РУУФ-ли-хьэ энт-ВИК-лунг]</div><div class="pru">профессиональное развитие</div><div class="dia"><div class="t">в предложении</div><div class="l">Ich stehe am Anfang meiner beruflichen Entwicklung.</div><div class="l ru">Я в начале своего профессионального пути.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="40" data-o="wrt">🔊 вслух</button><div class="pde">geistig gefordert sein</div><div class="plat">[ГАЙС-тихь гэ-ФОР-дэат зайн]</div><div class="pru">быть занятым умственным трудом</div><div class="dia"><div class="t">в предложении</div><div class="l">Ist der Geist gefordert oder braucht es praktische Fähigkeiten?</div><div class="l ru">Требуется работа головой или практические навыки?</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="41" data-o="wrt">🔊 вслух</button><div class="pde">praktische Fähigkeiten</div><div class="plat">[ПРАК-ти-шэ ФЭЭ-ихь-кай-тэн]</div><div class="pru">практические навыки</div><div class="dia"><div class="t">в предложении</div><div class="l">Für diesen Beruf braucht man praktische Fähigkeiten.</div><div class="l ru">Для этой профессии нужны практические навыки.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="42" data-o="wrt">🔊 вслух</button><div class="pde">anstrengend</div><div class="plat">[АН-штрэн-гэнт]</div><div class="pru">утомительный, напряжённый</div><div class="dia"><div class="t">в предложении</div><div class="l">Allerdings kann das sehr anstrengend sein.</div><div class="l ru">Правда, это может быть очень утомительно.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="43" data-o="wrt">🔊 вслух</button><div class="pde">auf Dienstreisen gehen</div><div class="plat">[ауф ДИИНСТ-рай-зэн ГЭЭ-эн]</div><div class="pru">ездить в командировки</div><div class="dia"><div class="t">в предложении</div><div class="l">Man muss häufig auf Dienstreisen gehen.</div><div class="l ru">Приходится часто ездить в командировки.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="44" data-o="wrt">🔊 вслух</button><div class="pde">häufig</div><div class="plat">[ХОЙ-фихь]</div><div class="pru">часто</div><div class="dia"><div class="t">в предложении</div><div class="l">Solche Fehler passieren häufig.</div><div class="l ru">Такие ошибки случаются часто.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="45" data-o="wrt">🔊 вслух</button><div class="pde">vermutlich</div><div class="plat">[фэа-МУУТ-лихь]</div><div class="pru">предположительно, вероятно</div><div class="dia"><div class="t">в предложении</div><div class="l">Vermutlich dauert das länger als geplant.</div><div class="l ru">Вероятно, это продлится дольше, чем планировалось.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="46" data-o="wrt">🔊 вслух</button><div class="pde">sich selbstständig machen</div><div class="plat">[зихь ЗЭЛЬПСТ-штэн-дихь МА-хэн]</div><div class="pru">открыть своё дело (а «selbstständig arbeiten» — просто работать без опеки, в найме!)</div><div class="dia"><div class="t">в предложении</div><div class="l">Nach fünf Jahren im Betrieb möchte ich mich selbstständig machen.</div><div class="l ru">После пяти лет в фирме я хочу открыть своё дело.</div></div></div><div class="p" style="border-left-color:#5aa9e6"><button class="speak" data-p="47" data-o="wrt">🔊 вслух</button><div class="pde">angestellt sein</div><div class="plat">[АН-гэ-штэльт зайн]</div><div class="pru">быть в найме</div><div class="dia"><div class="t">в предложении</div><div class="l">Fünf Jahre war ich bei einer Computerfirma angestellt.</div><div class="l ru">Пять лет я работал по найму в компьютерной фирме.</div></div></div><div class="grp" style="color:#5fb87a">Поиск работы · 23</div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="48" data-o="wrt">🔊 вслух</button><div class="pde">das Vorgehen bei der Arbeitssuche</div><div class="plat">[дас ФОА-гее-эн бай дэа АР-байтс-зуу-хэ]</div><div class="pru">порядок действий при поиске работы</div><div class="dia"><div class="t">в предложении</div><div class="l">Das Vorgehen bei der Arbeitssuche ist überall anders.</div><div class="l ru">Порядок действий при поиске работы везде разный.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="49" data-o="wrt">🔊 вслух</button><div class="pde">sich bewerben um + Akk / bei + Dat</div><div class="plat">[зихь бэ-ВЭА-бэн ум / бай]</div><div class="pru">подавать заявку на / в</div><div class="dia"><div class="t">в предложении</div><div class="l">Ich habe mich bei einer Logistikfirma beworben.</div><div class="l ru">Я подавался в логистическую фирму.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="50" data-o="wrt">🔊 вслух</button><div class="pde">der Bewerber, - / die Bewerberin</div><div class="plat">[дэа бэ-ВЭА-ба]</div><div class="pru">соискатель, кандидат</div><div class="dia"><div class="t">в предложении</div><div class="l">Es gibt sehr viele gute Bewerber.</div><div class="l ru">Очень много хороших кандидатов.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="51" data-o="wrt">🔊 вслух</button><div class="pde">das Bewerbungsgespräch, -e</div><div class="plat">[дас бэ-ВЭА-бунгс-гэ-шпрээхь]</div><div class="pru">собеседование</div><div class="dia"><div class="t">в предложении</div><div class="l">Das Bewerbungsgespräch dauerte eine halbe Stunde.</div><div class="l ru">Собеседование длилось полчаса.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="52" data-o="wrt">🔊 вслух</button><div class="pde">die Voraussetzungen erfüllen</div><div class="plat">[ди фо-РАУС-зэ-цун-гэн эа-ФЮ-лэн]</div><div class="pru">отвечать требованиям</div><div class="dia"><div class="t">в предложении</div><div class="l">Sie erfüllt alle Voraussetzungen für die Stelle.</div><div class="l ru">Она отвечает всем требованиям для этой должности.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="53" data-o="wrt">🔊 вслух</button><div class="pde">positiv auffallen</div><div class="plat">[ПОО-зи-тииф АУФ-фа-лэн]</div><div class="pru">выгодно выделиться</div><div class="dia"><div class="t">в предложении</div><div class="l">Um die Stelle zu bekommen, muss ich positiv auffallen.</div><div class="l ru">Чтобы получить место, мне нужно выгодно выделиться.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="54" data-o="wrt">🔊 вслух</button><div class="pde">genommen werden</div><div class="plat">[гэ-НО-мэн ВЭА-дэн]</div><div class="pru">быть принятым (на работу)</div><div class="dia"><div class="t">в предложении</div><div class="l">Leider wurde ich nicht genommen.</div><div class="l ru">К сожалению, меня не взяли.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="55" data-o="wrt">🔊 вслух</button><div class="pde">ausreichend sein</div><div class="plat">[АУС-рай-хьэнт зайн]</div><div class="pru">быть достаточным</div><div class="dia"><div class="t">в предложении</div><div class="l">Zwei Sprachen waren nicht ausreichend.</div><div class="l ru">Двух языков оказалось недостаточно.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="56" data-o="wrt">🔊 вслух</button><div class="pde">das Zertifikat, -e</div><div class="plat">[дас цэр-ти-фи-КААТ]</div><div class="pru">сертификат</div><div class="dia"><div class="t">в предложении</div><div class="l">Ich bringe mehrere Zertifikate mit.</div><div class="l ru">Я приношу с собой несколько сертификатов.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="57" data-o="wrt">🔊 вслух</button><div class="pde">die Erfahrung in der Praxis</div><div class="plat">[ди эа-ФАА-рунг ин дэа ПРАК-сис]</div><div class="pru">практический опыт</div><div class="dia"><div class="t">в предложении</div><div class="l">Erfahrung in der Praxis zählt oft mehr als Theorie.</div><div class="l ru">Практический опыт часто ценится выше теории.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="58" data-o="wrt">🔊 вслух</button><div class="pde">die Beurteilung, -en</div><div class="plat">[ди бэ-УА-тай-лунг]</div><div class="pru">характеристика, оценка (от работодателя)</div><div class="dia"><div class="t">в предложении</div><div class="l">Er bringt eine sehr gute Beurteilung mit.</div><div class="l ru">Он приносит очень хорошую характеристику.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="59" data-o="wrt">🔊 вслух</button><div class="pde">das Führungszeugnis</div><div class="plat">[дас ФЮЮ-рунгс-цойк-нис]</div><div class="pru">справка о несудимости</div><div class="dia"><div class="t">в предложении</div><div class="l">Für diese Stelle braucht man ein Führungszeugnis.</div><div class="l ru">Для этой должности нужна справка о несудимости.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="60" data-o="wrt">🔊 вслух</button><div class="pde">das Gesundheitszeugnis</div><div class="plat">[дас гэ-ЗУНТ-хайтс-цойк-нис]</div><div class="pru">медицинская справка</div><div class="dia"><div class="t">в предложении</div><div class="l">Ohne Gesundheitszeugnis darf man nicht anfangen.</div><div class="l ru">Без медсправки начать нельзя.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="61" data-o="wrt">🔊 вслух</button><div class="pde">der Führerschein, -e</div><div class="plat">[дэа ФЮЮ-ра-шайн]</div><div class="pru">водительские права</div><div class="dia"><div class="t">в предложении</div><div class="l">Sie wollten nicht nur den Führerschein sehen.</div><div class="l ru">Они хотели видеть не только права.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="62" data-o="wrt">🔊 вслух</button><div class="pde">die Karriereperspektiven</div><div class="plat">[ди ка-ри-ЭЭ-рэ-пэрс-пэк-тии-вэн]</div><div class="pru">карьерные перспективы</div><div class="dia"><div class="t">в предложении</div><div class="l">Ich sollte nach Karriereperspektiven fragen.</div><div class="l ru">Мне стоит спросить о карьерных перспективах.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="63" data-o="wrt">🔊 вслух</button><div class="pde">von Vorteil sein</div><div class="plat">[фон ФОА-тайль зайн]</div><div class="pru">быть плюсом, преимуществом</div><div class="dia"><div class="t">в предложении</div><div class="l">Es ist von Vorteil, wenn man pünktlich kommt.</div><div class="l ru">Пунктуальность — это плюс.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="64" data-o="wrt">🔊 вслух</button><div class="pde">die Besonderheit, -en</div><div class="plat">[ди бэ-ЗОН-да-хайт]</div><div class="pru">особенность</div><div class="dia"><div class="t">в предложении</div><div class="l">In jedem Land gibt es Besonderheiten, die zu beachten sind.</div><div class="l ru">В каждой стране есть особенности, которые надо учитывать.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="65" data-o="wrt">🔊 вслух</button><div class="pde">beachten</div><div class="plat">[бэ-АХ-тэн]</div><div class="pru">учитывать, принимать во внимание</div><div class="dia"><div class="t">в предложении</div><div class="l">Diese Regel muss man unbedingt beachten.</div><div class="l ru">Это правило обязательно надо учитывать.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="66" data-o="wrt">🔊 вслух</button><div class="pde">von großem Nutzen sein</div><div class="plat">[фон ГРОО-сэм НУ-цэн зайн]</div><div class="pru">быть очень полезным</div><div class="dia"><div class="t">в предложении</div><div class="l">Eine gute Vorbereitung ist von großem Nutzen.</div><div class="l ru">Хорошая подготовка очень полезна.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="67" data-o="wrt">🔊 вслух</button><div class="pde">vorab</div><div class="plat">[фоа-АП]</div><div class="pru">заранее, предварительно</div><div class="dia"><div class="t">в предложении</div><div class="l">Man sollte sich vorab informieren.</div><div class="l ru">Стоит заранее навести справки.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="68" data-o="wrt">🔊 вслух</button><div class="pde">sich auskennen in + Dat</div><div class="plat">[зихь АУС-кэ-нэн ин]</div><div class="pru">хорошо разбираться в чём-то</div><div class="dia"><div class="t">в предложении</div><div class="l">Ich kenne mich gut in der Ukraine aus.</div><div class="l ru">Я хорошо ориентируюсь в Украине.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="69" data-o="wrt">🔊 вслух</button><div class="pde">eine Riesenauswahl</div><div class="plat">[АЙ-нэ РИИ-зэн-аус-вааль]</div><div class="pru">огромный выбор</div><div class="dia"><div class="t">в предложении</div><div class="l">Es gibt eine Riesenauswahl an Kandidaten.</div><div class="l ru">Есть огромный выбор кандидатов.</div></div></div><div class="p" style="border-left-color:#5fb87a"><button class="speak" data-p="70" data-o="wrt">🔊 вслух</button><div class="pde">so viele wie Sand am Meer</div><div class="plat">[зо ФИИ-лэ ви ЗАНТ ам МЭЭА]</div><div class="pru">хоть отбавляй, как песка на берегу</div><div class="dia"><div class="t">в предложении</div><div class="l">Es gibt so viele Möglichkeiten wie Sand am Meer.</div><div class="l ru">Возможностей — хоть отбавляй.</div></div></div><div class="grp" style="color:#4fc4c4">Продукт и бизнес-идея · 18</div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="71" data-o="wrt">🔊 вслух</button><div class="pde">die Dienstleistung, -en</div><div class="plat">[ди ДИИНСТ-лай-стунг]</div><div class="pru">услуга</div><div class="dia"><div class="t">в предложении</div><div class="l">Ich beschreibe ein Produkt oder eine Dienstleistung.</div><div class="l ru">Я описываю продукт или услугу.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="72" data-o="wrt">🔊 вслух</button><div class="pde">Es handelt sich um + Akk</div><div class="plat">[эс ХАН-дэльт зихь ум]</div><div class="pru">речь идёт о …</div><div class="dia"><div class="t">в предложении</div><div class="l">Es handelt sich um ein Smartphone.</div><div class="l ru">Речь идёт о смартфоне.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="73" data-o="wrt">🔊 вслух</button><div class="pde">sowohl … als auch …</div><div class="plat">[зо-ВООЛЬ … альс АУХ]</div><div class="pru">как …, так и …</div><div class="dia"><div class="t">в предложении</div><div class="l">Ich nutze es sowohl privat als auch beruflich.</div><div class="l ru">Я пользуюсь им как в личных, так и в рабочих целях.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="74" data-o="wrt">🔊 вслух</button><div class="pde">umgehen mit + Dat</div><div class="plat">[УМ-гее-эн мит]</div><div class="pru">обращаться с чем-то, уметь пользоваться</div><div class="dia"><div class="t">в предложении</div><div class="l">Wenn ich gut mit dem Gerät umgehen kann, ist das ein klarer Vorteil.</div><div class="l ru">Если я умею обращаться с прибором — это явный плюс.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="75" data-o="wrt">🔊 вслух</button><div class="pde">bewusst mit etw. umgehen</div><div class="plat">[бэ-ВУСТ мит ЭТ-вас УМ-гее-эн]</div><div class="pru">осознанно пользоваться чем-то</div><div class="dia"><div class="t">в предложении</div><div class="l">Es ist wichtig, bewusst mit dem Smartphone umzugehen.</div><div class="l ru">Важно осознанно пользоваться смартфоном.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="76" data-o="wrt">🔊 вслух</button><div class="pde">sich ablenken lassen</div><div class="plat">[зихь АП-лэн-кэн ЛА-сэн]</div><div class="pru">давать себя отвлечь</div><div class="dia"><div class="t">в предложении</div><div class="l">Man kann sich leicht ablenken lassen.</div><div class="l ru">Легко дать себя отвлечь.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="77" data-o="wrt">🔊 вслух</button><div class="pde">ständig</div><div class="plat">[ШТЭН-дихь]</div><div class="pru">постоянно, всё время</div><div class="dia"><div class="t">в предложении</div><div class="l">Man sollte es nicht ständig benutzen.</div><div class="l ru">Не стоит пользоваться им постоянно.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="78" data-o="wrt">🔊 вслух</button><div class="pde">nützlich</div><div class="plat">[НЮЦ-лихь]</div><div class="pru">полезный</div><div class="dia"><div class="t">в предложении</div><div class="l">Für mich ist das Gerät sehr nützlich.</div><div class="l ru">Для меня этот прибор очень полезен.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="79" data-o="wrt">🔊 вслух</button><div class="pde">etw. anbieten</div><div class="plat">[АН-бии-тэн]</div><div class="pru">предлагать (услугу, товар)</div><div class="dia"><div class="t">в предложении</div><div class="l">Meine Idee ist, einen kleinen Computerservice anzubieten.</div><div class="l ru">Моя идея — предложить небольшой компьютерный сервис.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="80" data-o="wrt">🔊 вслух</button><div class="pde">die Geschäftsidee, -n</div><div class="plat">[ди гэ-ШЭФТС-и-дее]</div><div class="pru">бизнес-идея</div><div class="dia"><div class="t">в предложении</div><div class="l">Ich halte diese Geschäftsidee für realistisch.</div><div class="l ru">Я считаю эту бизнес-идею реалистичной.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="81" data-o="wrt">🔊 вслух</button><div class="pde">die Startkosten</div><div class="plat">[ди ШТАРТ-кос-тэн]</div><div class="pru">стартовые затраты</div><div class="dia"><div class="t">в предложении</div><div class="l">Für diese Idee entstehen keine hohen Startkosten.</div><div class="l ru">Для этой идеи не возникает больших стартовых затрат.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="82" data-o="wrt">🔊 вслух</button><div class="pde">der Bedarf an + Dat</div><div class="plat">[дэа бэ-ДАРФ ан]</div><div class="pru">потребность, спрос на что-то</div><div class="dia"><div class="t">в предложении</div><div class="l">Außerdem besteht ein großer Bedarf an solchen Dienstleistungen.</div><div class="l ru">К тому же на такие услуги есть большой спрос.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="83" data-o="wrt">🔊 вслух</button><div class="pde">bereit sein, etw. zu tun</div><div class="plat">[бэ-РАЙТ зайн]</div><div class="pru">быть готовым что-то сделать</div><div class="dia"><div class="t">в предложении</div><div class="l">Zugleich sind sie bereit, dafür zu zahlen.</div><div class="l ru">При этом они готовы за это платить.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="84" data-o="wrt">🔊 вслух</button><div class="pde">zugleich</div><div class="plat">[цу-ГЛАЙХЬ]</div><div class="pru">одновременно, при этом</div><div class="dia"><div class="t">в предложении</div><div class="l">Zugleich steigen die Kosten.</div><div class="l ru">При этом растут расходы.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="85" data-o="wrt">🔊 вслух</button><div class="pde">die Zukunftschancen</div><div class="plat">[ди ЦУУ-кунфтс-шан-сэн]</div><div class="pru">перспективы на будущее</div><div class="dia"><div class="t">в предложении</div><div class="l">Diese Idee hat gute Zukunftschancen.</div><div class="l ru">У этой идеи хорошие перспективы.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="86" data-o="wrt">🔊 вслух</button><div class="pde">zu jdm. passen</div><div class="plat">[цу ЙЭЭ-ман-дэм ПА-сэн]</div><div class="pru">подходить кому-то</div><div class="dia"><div class="t">в предложении</div><div class="l">Die Idee passt gut zu meinen Fähigkeiten.</div><div class="l ru">Идея хорошо подходит под мои способности.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="87" data-o="wrt">🔊 вслух</button><div class="pde">jdm. etw. beibringen</div><div class="plat">[БАЙ-брин-гэн]</div><div class="pru">научить кого-то чему-то (в речи проще, чем канцелярское befähigen)</div><div class="dia"><div class="t">в предложении</div><div class="l">Ich bringe älteren Menschen bei, mit dem Computer umzugehen.</div><div class="l ru">Я учу пожилых людей обращаться с компьютером.</div></div></div><div class="p" style="border-left-color:#4fc4c4"><button class="speak" data-p="88" data-o="wrt">🔊 вслух</button><div class="pde">die Unterstützung im Alltag</div><div class="plat">[ди УН-та-штю-цунг им АЛЬ-таак]</div><div class="pru">поддержка в быту</div><div class="dia"><div class="t">в предложении</div><div class="l">Viele Menschen brauchen Unterstützung im Alltag.</div><div class="l ru">Многим нужна помощь в повседневных делах.</div></div></div><div class="grp" style="color:#b98ce0">Аргументация письма · 20</div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="89" data-o="wrt">🔊 вслух</button><div class="pde">eine wichtige Rolle spielen</div><div class="plat">[АЙ-нэ ВИХЬ-ти-гэ РО-лэ ШПИИ-лэн]</div><div class="pru">играть важную роль</div><div class="dia"><div class="t">в предложении</div><div class="l">Dieses Thema spielt im Arbeitsalltag eine wichtige Rolle.</div><div class="l ru">Эта тема играет важную роль в рабочих буднях.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="90" data-o="wrt">🔊 вслух</button><div class="pde">der Arbeitsalltag</div><div class="plat">[дэа АР-байтс-аль-таак]</div><div class="pru">рабочие будни</div><div class="dia"><div class="t">в предложении</div><div class="l">Im Arbeitsalltag zählen vor allem klare Absprachen.</div><div class="l ru">В рабочих буднях важнее всего чёткие договорённости.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="91" data-o="wrt">🔊 вслух</button><div class="pde">die Zusammenarbeit im Team</div><div class="plat">[ди цу-ЗА-мэн-ар-байт им ТИИМ]</div><div class="pru">командное взаимодействие</div><div class="dia"><div class="t">в предложении</div><div class="l">Das beeinflusst die Zusammenarbeit im Team.</div><div class="l ru">Это влияет на взаимодействие в команде.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="92" data-o="wrt">🔊 вслух</button><div class="pde">Kosten reduzieren</div><div class="plat">[КОС-тэн ре-ду-ЦИИ-рэн]</div><div class="pru">снижать расходы</div><div class="dia"><div class="t">в предложении</div><div class="l">Dadurch können Kosten reduziert werden.</div><div class="l ru">Благодаря этому можно снизить расходы.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="93" data-o="wrt">🔊 вслух</button><div class="pde">Arbeitsprozesse effizienter gestalten</div><div class="plat">[АР-байтс-про-цэ-сэ э-фи-ЦИ-эн-та гэ-ШТАЛЬ-тэн]</div><div class="pru">сделать рабочие процессы эффективнее</div><div class="dia"><div class="t">в предложении</div><div class="l">So lassen sich Arbeitsprozesse effizienter gestalten.</div><div class="l ru">Так можно сделать процессы эффективнее.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="94" data-o="wrt">🔊 вслух</button><div class="pde">die Motivation der Mitarbeitenden</div><div class="plat">[ди мо-ти-ва-ЦИ-ООН дэа МИТ-ар-бай-тэн-дэн]</div><div class="pru">мотивация сотрудников</div><div class="dia"><div class="t">в предложении</div><div class="l">Das kann die Motivation der Mitarbeitenden deutlich verbessern.</div><div class="l ru">Это может заметно повысить мотивацию сотрудников.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="95" data-o="wrt">🔊 вслух</button><div class="pde">deutlich</div><div class="plat">[ДОЙТ-лихь]</div><div class="pru">заметно, существенно</div><div class="dia"><div class="t">в предложении</div><div class="l">Die Zahlen sind deutlich gestiegen.</div><div class="l ru">Показатели заметно выросли.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="96" data-o="wrt">🔊 вслух</button><div class="pde">Ein Grund dafür liegt darin, dass …</div><div class="plat">[айн ГРУНТ да-ФЮЮА лиигт да-РИН, дас]</div><div class="pru">одна из причин заключается в том, что …</div><div class="dia"><div class="t">в предложении</div><div class="l">Ein Grund dafür liegt darin, dass die Absprachen fehlen.</div><div class="l ru">Одна из причин в том, что не хватает согласований.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="97" data-o="wrt">🔊 вслух</button><div class="pde">aus meiner Sicht</div><div class="plat">[аус МАЙ-на ЗИХЬТ]</div><div class="pru">с моей точки зрения</div><div class="dia"><div class="t">в предложении</div><div class="l">Besonders wichtig ist dabei aus meiner Sicht die Transparenz.</div><div class="l ru">Особенно важна, на мой взгляд, прозрачность.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="98" data-o="wrt">🔊 вслух</button><div class="pde">jdm. zugutekommen</div><div class="plat">[цу-ГУУ-тэ-ко-мэн]</div><div class="pru">идти на пользу кому-то</div><div class="dia"><div class="t">в предложении</div><div class="l">Das kommt allen Mitarbeitenden zugute.</div><div class="l ru">Это идёт на пользу всем сотрудникам.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="99" data-o="wrt">🔊 вслух</button><div class="pde">der Teamgeist</div><div class="plat">[дэа ТИИМ-гайст]</div><div class="pru">командный дух</div><div class="dia"><div class="t">в предложении</div><div class="l">Dadurch wird der Teamgeist gestärkt.</div><div class="l ru">Благодаря этому укрепляется командный дух.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="100" data-o="wrt">🔊 вслух</button><div class="pde">stärken</div><div class="plat">[ШТЭА-кэн]</div><div class="pru">укреплять</div><div class="dia"><div class="t">в предложении</div><div class="l">Gemeinsame Projekte stärken das Vertrauen.</div><div class="l ru">Совместные проекты укрепляют доверие.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="101" data-o="wrt">🔊 вслух</button><div class="pde">einen Trend widerspiegeln</div><div class="plat">[АЙ-нэн ТРЭНТ ВИИ-да-шпии-гэльн]</div><div class="pru">отражать тенденцию</div><div class="dia"><div class="t">в предложении</div><div class="l">Diese Idee spiegelt einen wichtigen Trend wider.</div><div class="l ru">Эта идея отражает важную тенденцию.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="102" data-o="wrt">🔊 вслух</button><div class="pde">eine Maßnahme einführen / umsetzen</div><div class="plat">[АЙ-нэ МААС-наа-мэ АЙН-фюю-рэн / УМ-зэ-цэн]</div><div class="pru">вводить / реализовывать меру</div><div class="dia"><div class="t">в предложении</div><div class="l">Immer mehr Unternehmen setzen solche Maßnahmen um.</div><div class="l ru">Всё больше фирм реализуют такие меры.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="103" data-o="wrt">🔊 вслух</button><div class="pde">gute Ergebnisse erzielen</div><div class="plat">[ГУУ-тэ эа-ГЭЭП-ни-сэ эа-ЦИИ-лэн]</div><div class="pru">добиваться хороших результатов</div><div class="dia"><div class="t">в предложении</div><div class="l">Das Unternehmen hat gute Ergebnisse erzielt.</div><div class="l ru">Компания добилась хороших результатов.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="104" data-o="wrt">🔊 вслух</button><div class="pde">die Branche, -n</div><div class="plat">[ди БРААН-шэ]</div><div class="pru">отрасль</div><div class="dia"><div class="t">в предложении</div><div class="l">In unserer Branche ist das üblich.</div><div class="l ru">В нашей отрасли это обычное дело.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="105" data-o="wrt">🔊 вслух</button><div class="pde">jedoch</div><div class="plat">[йе-ДОХ]</div><div class="pru">однако (книжное, вместо aber)</div><div class="dia"><div class="t">в предложении</div><div class="l">Jedoch gibt es auch einen erheblichen Nachteil.</div><div class="l ru">Однако есть и существенный минус.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="106" data-o="wrt">🔊 вслух</button><div class="pde">sich eingeschränkt fühlen</div><div class="plat">[зихь АЙН-гэ-шрэнкт ФЮЮ-лэн]</div><div class="pru">чувствовать себя ограниченным</div><div class="dia"><div class="t">в предложении</div><div class="l">Die Mitarbeitenden fühlen sich eingeschränkt.</div><div class="l ru">Сотрудники чувствуют себя стеснёнными.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="107" data-o="wrt">🔊 вслух</button><div class="pde">die Motivation sinkt</div><div class="plat">[ди мо-ти-ва-ЦИ-ООН ЗИНКТ]</div><div class="pru">мотивация падает</div><div class="dia"><div class="t">в предложении</div><div class="l">Ohne Anerkennung sinkt die Motivation schnell.</div><div class="l ru">Без признания мотивация быстро падает.</div></div></div><div class="p" style="border-left-color:#b98ce0"><button class="speak" data-p="108" data-o="wrt">🔊 вслух</button><div class="pde">insofern … als …</div><div class="plat">[ин-зо-ФЭРН … альс]</div><div class="pru">постольку …, поскольку …</div><div class="dia"><div class="t">в предложении</div><div class="l">Das ist insofern wichtig, als es alle betrifft.</div><div class="l ru">Это важно постольку, поскольку касается всех.</div></div></div><div class="grp" style="color:#d9704f">Ответ на жалобу · 24</div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="109" data-o="wrt">🔊 вслух</button><div class="pde">Wir verstehen Ihren Ärger.</div><div class="plat">[виа фэа-ШТЭЭ-эн ИИ-рэн ЭА-га]</div><div class="pru">Мы понимаем ваше возмущение.</div><div class="dia"><div class="t">в предложении</div><div class="l">Vielen Dank für Ihre E-Mail. Wir verstehen Ihren Ärger.</div><div class="l ru">Спасибо за письмо. Мы понимаем ваше возмущение.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="110" data-o="wrt">🔊 вслух</button><div class="pde">aufgrund + Gen</div><div class="plat">[АУФ-грунт]</div><div class="pru">по причине, из-за (официальное)</div><div class="dia"><div class="t">в предложении</div><div class="l">Aufgrund eines internen Fehlers kam es zu Verzögerungen.</div><div class="l ru">Из-за внутренней ошибки возникли задержки.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="111" data-o="wrt">🔊 вслух</button><div class="pde">der Systemfehler</div><div class="plat">[дэа зюс-ТЭЭМ-фээ-ла]</div><div class="pru">системный сбой</div><div class="dia"><div class="t">в предложении</div><div class="l">Aufgrund eines Systemfehlers wurde die Bestellung nicht bearbeitet.</div><div class="l ru">Из-за системного сбоя заказ не был обработан.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="112" data-o="wrt">🔊 вслух</button><div class="pde">der Produktionsfehler</div><div class="plat">[дэа про-дук-ЦИ-ООНС-фээ-ла]</div><div class="pru">производственный дефект</div><div class="dia"><div class="t">в предложении</div><div class="l">Aufgrund eines Produktionsfehlers entsprach die Ware nicht dem Standard.</div><div class="l ru">Из-за производственного дефекта товар не соответствовал стандарту.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="113" data-o="wrt">🔊 вслух</button><div class="pde">der Planungsfehler</div><div class="plat">[дэа ПЛАА-нунгс-фээ-ла]</div><div class="pru">ошибка планирования</div><div class="dia"><div class="t">в предложении</div><div class="l">Aufgrund eines Planungsfehlers kam es zu dieser Situation.</div><div class="l ru">Из-за ошибки планирования возникла эта ситуация.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="114" data-o="wrt">🔊 вслух</button><div class="pde">etw. bearbeiten</div><div class="plat">[бэ-АР-бай-тэн]</div><div class="pru">обрабатывать (заказ, заявку)</div><div class="dia"><div class="t">в предложении</div><div class="l">Ihre Bestellung wurde nicht rechtzeitig bearbeitet.</div><div class="l ru">Ваш заказ не был обработан вовремя.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="115" data-o="wrt">🔊 вслух</button><div class="pde">rechtzeitig</div><div class="plat">[РЭХЬТ-цай-тихь]</div><div class="pru">своевременно</div><div class="dia"><div class="t">в предложении</div><div class="l">Die Lieferung kam nicht rechtzeitig an.</div><div class="l ru">Поставка пришла не вовремя.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="116" data-o="wrt">🔊 вслух</button><div class="pde">in Rechnung stellen</div><div class="plat">[ин РЭХЬ-нунг ШТЭ-лэн]</div><div class="pru">выставить в счёт</div><div class="dia"><div class="t">в предложении</div><div class="l">Ihnen wurde ein zu hoher Betrag in Rechnung gestellt.</div><div class="l ru">Вам выставили завышенную сумму.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="117" data-o="wrt">🔊 вслух</button><div class="pde">der Ersatz</div><div class="plat">[дэа эа-ЗАЦ]</div><div class="pru">замена</div><div class="dia"><div class="t">в предложении</div><div class="l">Ersatz wird Ihnen unverzüglich zugesandt.</div><div class="l ru">Замена будет вам незамедлительно выслана.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="118" data-o="wrt">🔊 вслух</button><div class="pde">die Rückerstattung</div><div class="plat">[ди РЮК-эа-шта-тунг]</div><div class="pru">возврат денег</div><div class="dia"><div class="t">в предложении</div><div class="l">Wir gewähren Ihnen eine vollständige Rückerstattung.</div><div class="l ru">Мы предоставляем вам полный возврат.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="119" data-o="wrt">🔊 вслух</button><div class="pde">vollständig</div><div class="plat">[ФОЛЬ-штэн-дихь]</div><div class="pru">полный, целиком</div><div class="dia"><div class="t">в предложении</div><div class="l">Der Betrag wird vollständig erstattet.</div><div class="l ru">Сумма будет возвращена полностью.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="120" data-o="wrt">🔊 вслух</button><div class="pde">der zu viel gezahlte Betrag</div><div class="plat">[дэа цу ФИИЛЬ гэ-ЦААЛЬ-тэ бэ-ТРААК]</div><div class="pru">переплаченная сумма</div><div class="dia"><div class="t">в предложении</div><div class="l">Wir erstatten Ihnen den zu viel gezahlten Betrag.</div><div class="l ru">Мы вернём вам переплаченную сумму.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="121" data-o="wrt">🔊 вслух</button><div class="pde">oberste Priorität haben</div><div class="plat">[ОО-бас-тэ при-о-ри-ТЭЭТ ХАА-бэн]</div><div class="pru">иметь высший приоритет</div><div class="dia"><div class="t">в предложении</div><div class="l">Unsere Kunden haben oberste Priorität.</div><div class="l ru">Наши клиенты — высший приоритет.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="122" data-o="wrt">🔊 вслух</button><div class="pde">den bestmöglichen Service bieten</div><div class="plat">[дэн БЭСТ-мёёк-ли-хьэн ЗЁА-вис БИИ-тэн]</div><div class="pru">предоставлять наилучший сервис</div><div class="dia"><div class="t">в предложении</div><div class="l">Wir sind bestrebt, Ihnen den bestmöglichen Service zu bieten.</div><div class="l ru">Мы стремимся предоставить вам наилучший сервис.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="123" data-o="wrt">🔊 вслух</button><div class="pde">bei Rückfragen</div><div class="plat">[бай РЮК-фраа-гэн]</div><div class="pru">при возникновении вопросов</div><div class="dia"><div class="t">в предложении</div><div class="l">Bei Rückfragen stehen wir Ihnen gerne zur Verfügung.</div><div class="l ru">При возникновении вопросов мы к вашим услугам.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="124" data-o="wrt">🔊 вслух</button><div class="pde">zur Verfügung stehen</div><div class="plat">[цуа фэа-ФЮЮ-гунг ШТЭЭ-эн]</div><div class="pru">быть в распоряжении, к услугам</div><div class="dia"><div class="t">в предложении</div><div class="l">Ich stehe Ihnen jederzeit zur Verfügung.</div><div class="l ru">Я всегда в вашем распоряжении.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="125" data-o="wrt">🔊 вслух</button><div class="pde">eine Wiederholung verhindern</div><div class="plat">[АЙ-нэ ВИИ-да-ХОО-лунг фэа-ХИН-дэан]</div><div class="pru">не допустить повторения</div><div class="dia"><div class="t">в предложении</div><div class="l">Um eine Wiederholung künftig zu verhindern, prüfen wir alles doppelt.</div><div class="l ru">Чтобы впредь не допустить повторения, мы всё перепроверяем.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="126" data-o="wrt">🔊 вслух</button><div class="pde">eine Prüfung durchführen</div><div class="plat">[АЙ-нэ ПРЮЮ-фунг ДУРХЬ-фюю-рэн]</div><div class="pru">проводить проверку</div><div class="dia"><div class="t">в предложении</div><div class="l">Wir führen regelmäßig technische Prüfungen durch.</div><div class="l ru">Мы регулярно проводим технические проверки.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="127" data-o="wrt">🔊 вслух</button><div class="pde">das Personal aufstocken</div><div class="plat">[дас пэр-зо-НААЛЬ АУФ-што-кэн]</div><div class="pru">увеличить штат</div><div class="dia"><div class="t">в предложении</div><div class="l">Wir haben das Personal aufgestockt.</div><div class="l ru">Мы увеличили штат.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="128" data-o="wrt">🔊 вслух</button><div class="pde">Vorfälle vermeiden</div><div class="plat">[ФОА-фэ-лэ фэа-МАЙ-дэн]</div><div class="pru">избегать подобных случаев</div><div class="dia"><div class="t">в предложении</div><div class="l">Wir werden alles tun, um solche Vorfälle künftig zu vermeiden.</div><div class="l ru">Мы сделаем всё, чтобы впредь избегать таких случаев.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="129" data-o="wrt">🔊 вслух</button><div class="pde">jdn. zufriedenstellen</div><div class="plat">[цу-ФРИИ-дэн-ште-лэн]</div><div class="pru">удовлетворить кого-то</div><div class="dia"><div class="t">в предложении</div><div class="l">Wir sind stets bestrebt, Sie zufriedenzustellen.</div><div class="l ru">Мы всегда стремимся вас удовлетворить.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="130" data-o="wrt">🔊 вслух</button><div class="pde">der Auftrag, ¨-e</div><div class="plat">[дэа АУФ-траак]</div><div class="pru">заказ, поручение</div><div class="dia"><div class="t">в предложении</div><div class="l">Ein verantwortlicher Mitarbeiter koordiniert alle Aufträge persönlich.</div><div class="l ru">Ответственный сотрудник лично координирует все заказы.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="131" data-o="wrt">🔊 вслух</button><div class="pde">schnellstmöglich</div><div class="plat">[ШНЭЛЬСТ-мёёк-лихь]</div><div class="pru">как можно скорее</div><div class="dia"><div class="t">в предложении</div><div class="l">Die fehlenden Artikel werden schnellstmöglich nachgeliefert.</div><div class="l ru">Недостающие позиции будут допоставлены как можно скорее.</div></div></div><div class="p" style="border-left-color:#d9704f"><button class="speak" data-p="132" data-o="wrt">🔊 вслух</button><div class="pde">treu / die treue Kundin</div><div class="plat">[ТРОЙ / ди ТРОЙ-э КУН-дин]</div><div class="pru">верный / постоянная клиентка</div><div class="dia"><div class="t">в предложении</div><div class="l">Wir hoffen, dass Sie unsere treue Kundin bleiben.</div><div class="l ru">Надеемся, вы останетесь нашей постоянной клиенткой.</div></div></div></div>
+  </div>
+</div>
+
+<div id="drill" style="display:none">
+  <div class="card"><div class="bar"><i id="pbar"></i></div>
+    <div class="stat"><span id="pcount">—</span><span id="pdone">—</span></div></div>
+  <div class="card"><div class="big" id="dbody"></div><div class="btns" id="dbtns"></div></div>
+  <div class="note">Русское — скажи немецкое <b>вслух</b>, потом открывай.
+  Это нужно во рту, а не в глазах.<br>
+  Клавиши: <kbd>Пробел</kbd> открыть · <kbd>1</kbd> не знал · <kbd>2</kbd> знал.</div>
+</div>
+
+<div id="audio" style="display:none">
+  <div id="voicewarn"></div>
+  <div class="card">
+    <div class="row"><label>Пауза на ответ</label><select id="gap">
+      <option value="3">3 сек</option><option value="5" selected>5 сек</option>
+      <option value="7">7 сек</option><option value="10">10 сек</option></select></div>
+    <div class="row"><label>Темп немецкого</label><select id="rate">
+      <option value="0.7">очень медленно</option><option value="0.85" selected>медленно</option>
+      <option value="1">обычный</option></select></div>
+    <div class="row"><label>Повтор немецкого</label><select id="rep">
+      <option value="1">1 раз</option><option value="2" selected>2 раза</option><option value="3">3 раза</option></select></div>
+    <div class="row"><label>Пример после</label><select id="dlg">
+      <option value="1" selected>да, проигрывать</option><option value="0">нет</option></select></div>
+    <div class="row"><label>Немецкий голос</label><select id="vde"></select></div>
+    <div class="row"><label>Русский голос</label><select id="vru"></select></div>
+  </div>
+  <div class="card">
+    <div class="nowplay" id="anow"></div>
+    <div class="timer" id="atimer">—</div>
+    <div class="big" id="abody" style="min-height:118px"></div>
+    <div class="btns"><button class="pr" id="aplay">▶ Старт</button><button id="askip">Дальше ⏭</button></div>
+  </div>
+  <div class="note">Для дороги: русское → пауза → немецкое дважды → пример в живом предложении.</div>
+</div>
+
+</div>
+<script>
+/* Redemittel: готовые фразы по функциям. Иконка 2. */
+var PHR = [
+
+/* ===== СПАСЕНИЕ: не понял, нужно время ===== */
+{d:"Ehrlich gesagt, ich habe die Frage nicht verstanden.",
+ l:"ЭА-лихь гэ-ЗАКТ, ихь ХА-бэ ди ФРА-гэ нихьт фэа-ШТАН-дэн",
+ r:"Честно говоря, я не понял вопрос.", k:"rettung",
+ w:"Главная фраза экзамена. Молчание стоит баллов, эта фраза — ноль. Экзаменатор просто переформулирует.",
+ a:"Was verstehen Sie unter einer guten Führungskraft?",
+ b:"Ehrlich gesagt, ich habe die Frage nicht verstanden."},
+
+{d:"Könnten Sie die Frage bitte anders formulieren?",
+ l:"КЁН-тэн зи ди ФРА-гэ БИ-тэ АН-дас фор-му-ЛИИ-рэн",
+ r:"Не могли бы вы сформулировать вопрос иначе?", k:"rettung",
+ w:"Продолжение предыдущей. Просишь не повторить, а переформулировать — это умнее, повтор той же формулировки не поможет.",
+ a:"Natürlich. Was macht für Sie eine gute Führungskraft aus?",
+ b:"Ah, jetzt verstehe ich. Also, meiner Meinung nach …"},
+
+{d:"Könnten Sie das bitte wiederholen?",
+ l:"КЁН-тэн зи дас БИ-тэ ВИИ-да-ХОО-лэн",
+ r:"Не могли бы вы повторить?", k:"rettung",
+ w:"Когда просто не расслышал. Вежливо и абсолютно нормально.",
+ a:"Wie lange arbeiten Sie schon in diesem Bereich?",
+ b:"Entschuldigung, könnten Sie das bitte wiederholen?"},
+
+{d:"Entschuldigung, ich habe Sie akustisch nicht verstanden.",
+ l:"энт-ШУЛЬ-ди-гунг, ихь ХА-бэ зи а-КУС-тиш нихьт фэа-ШТАН-дэн",
+ r:"Извините, я вас не расслышал.", k:"rettung",
+ w:"Важное различие: akustisch значит «не расслышал», а не «не понял смысл». Показывает, что язык ты знаешь, просто было тихо.",
+ a:"Kein Problem, ich spreche etwas lauter.",
+ b:"Vielen Dank."},
+
+{d:"Was bedeutet das Wort …?",
+ l:"вас бэ-ДОЙ-тэт дас ВОРТ",
+ r:"Что означает слово …?", k:"rettung",
+ w:"Прямо и без стеснения. Спросить значение слова — не позор, это нормальная стратегия.",
+ a:"Was bedeutet das Wort „Betriebsklima“?",
+ b:"Damit meint man die Stimmung unter den Kollegen."},
+
+{d:"Moment bitte, ich muss kurz überlegen.",
+ l:"мо-МЭНТ БИ-тэ, ихь мус курц юю-ба-ЛЭЭ-гэн",
+ r:"Момент, мне нужно подумать.", k:"rettung",
+ w:"Покупает тебе пять секунд легально. Гораздо лучше, чем растерянная пауза.",
+ a:"Und wie würden Sie in dieser Situation reagieren?",
+ b:"Moment bitte, ich muss kurz überlegen."},
+
+{d:"Können Sie bitte etwas langsamer sprechen?",
+ l:"КЁ-нэн зи БИ-тэ ЭТ-вас ЛАНГ-заа-ма ШПРЭ-хьэн",
+ r:"Не могли бы вы говорить помедленнее?", k:"rettung",
+ w:"На экзамене и в жизни. Немцы обычно сразу сбавляют темп и не обижаются.",
+ a:"Ja, natürlich, entschuldigen Sie.",
+ b:"Danke, das hilft mir sehr."},
+
+{d:"Wie meinen Sie das genau?",
+ l:"ви МАЙ-нэн зи дас гэ-НАУ",
+ r:"Что именно вы имеете в виду?", k:"rettung",
+ w:"Уточняешь смысл, а не слово. Заодно показываешь, что слушаешь внимательно.",
+ a:"Der Aufwand hält sich in Grenzen.",
+ b:"Wie meinen Sie das genau?"},
+
+{d:"Ich bin mir nicht sicher, ob ich Sie richtig verstanden habe.",
+ l:"ихь бин миа нихьт ЗИ-хьа, оп ихь зи РИХЬ-тихь фэа-ШТАН-дэн ХА-бэ",
+ r:"Я не уверен, что правильно вас понял.", k:"rettung",
+ w:"Самая взрослая форма. Не «я тупой», а «давайте сверимся» — звучит как уровень C1.",
+ a:"Das haben Sie fast richtig verstanden. Ich meinte …",
+ b:"Ah, gut, danke für die Klarstellung."},
+
+{d:"Das heißt also, dass …?",
+ l:"дас ХАЙСТ АЛЬ-зо, дас",
+ r:"То есть вы имеете в виду, что …?", k:"rettung",
+ w:"Переспрашиваешь своими словами. Двойная польза: и понял, и показал понимание.",
+ a:"Genau, so ist es gemeint.",
+ b:"Gut, dann kann ich darauf antworten."},
+
+/* ===== ОБРАЩЕНИЕ И ПРОСЬБА ===== */
+{d:"Entschuldigen Sie bitte, könnten Sie mir helfen?",
+ l:"энт-ШУЛЬ-ди-гэн зи БИ-тэ, КЁН-тэн зи миа ХЭЛЬ-фэн",
+ r:"Извините, вы не могли бы мне помочь?", k:"bitte",
+ w:"Универсальный вход в разговор с незнакомым человеком на улице или в магазине.",
+ a:"Ja gern, worum geht es?",
+ b:"Ich suche die Haltestelle Richtung Neustadt."},
+
+{d:"Darf ich Sie kurz stören?",
+ l:"дарф ихь зи курц ШТЁЁ-рэн",
+ r:"Можно вас на минуту отвлечь?", k:"bitte",
+ w:"В офисе, когда человек занят. Слово kurz здесь важно — обещает, что ненадолго.",
+ a:"Ja, bitte. Was gibt es?",
+ b:"Ich habe eine kurze Frage zum Zeitplan."},
+
+{d:"Wäre es möglich, den Termin zu verschieben?",
+ l:"ВЭЭ-рэ эс МЁЁК-лихь, дэн ТЭР-мин цу фэа-ШИИ-бэн",
+ r:"Было бы возможно перенести встречу?", k:"bitte",
+ w:"Konjunktiv II смягчает просьбу до предела. Wäre вместо ist — и вопрос перестаёт звучать как требование.",
+ a:"Das sollte machbar sein. Wann passt es Ihnen?",
+ b:"Am liebsten nächste Woche."},
+
+{d:"Ich hätte eine Frage.",
+ l:"ихь ХЭ-тэ АЙ-нэ ФРА-гэ",
+ r:"У меня был бы вопрос.", k:"bitte",
+ w:"Мягче, чем Ich habe eine Frage. По-русски звучит странно, по-немецки — вежливо и естественно.",
+ a:"Ja bitte, fragen Sie.",
+ b:"Wo muss ich die Unterlagen abgeben?"},
+
+{d:"Könnten Sie mir kurz weiterhelfen?",
+ l:"КЁН-тэн зи миа курц ВАЙ-та-хэль-фэн",
+ r:"Не могли бы вы мне подсказать?", k:"bitte",
+ w:"weiterhelfen — не «помочь вообще», а «подсказать, направить». Ровно то, что нужно в ведомстве.",
+ a:"Ich versuche es. Worum geht es denn?",
+ b:"Ich weiß nicht, welches Formular ich brauche."},
+
+{d:"Ich wollte fragen, ob …",
+ l:"ихь ВОЛЬ-тэ ФРАА-гэн, оп",
+ r:"Я хотел спросить, …", k:"bitte",
+ w:"Прошедшее время wollte здесь работает как смягчитель. Немцы так делают постоянно.",
+ a:"Ja?",
+ b:"Ich wollte fragen, ob der Kurs noch Plätze hat."},
+
+{d:"Hätten Sie kurz Zeit für mich?",
+ l:"ХЭ-тэн зи курц ЦАЙТ фюа михь",
+ r:"Найдётся у вас минутка для меня?", k:"bitte",
+ w:"Для разговора с шефом или коллегой. Спрашиваешь разрешения занять время — это ценится.",
+ a:"Klar, kommen Sie rein.",
+ b:"Danke, es dauert wirklich nur fünf Minuten."},
+
+{d:"Dürfte ich Sie um etwas bitten?",
+ l:"ДЮРФ-тэ ихь зи ум ЭТ-вас БИ-тэн",
+ r:"Могу ли я вас кое о чём попросить?", k:"bitte",
+ w:"Самая вежливая форма из всех. Заодно тренирует bitten um + Akkusativ.",
+ a:"Selbstverständlich.",
+ b:"Könnten Sie am Freitag für mich einspringen?"},
+
+/* ===== БЛАГОДАРНОСТЬ И ИЗВИНЕНИЕ ===== */
+{d:"Ich danke Ihnen für Ihre Unterstützung.",
+ l:"ихь ДАН-кэ ИИ-нэн фюа ИИ-рэ УН-та-штюц-унг",
+ r:"Благодарю вас за поддержку.", k:"dank",
+ w:"Управление: danken + Dativ кому, für + Akkusativ за что. Вежливее банального Vielen Dank.",
+ a:"Sehr gern, dafür bin ich ja da.",
+ b:"Trotzdem — vielen Dank."},
+
+{d:"Herzlichen Dank für Ihre Mühe.",
+ l:"ХЭРЦ-ли-хьэн ДАНК фюа ИИ-рэ МЮЮ-э",
+ r:"Сердечно благодарю за ваши хлопоты.", k:"dank",
+ w:"Mühe значит потраченные усилия. Говоришь, когда человек реально повозился ради тебя.",
+ a:"Das war doch keine Mühe.",
+ b:"Doch, das weiß ich zu schätzen."},
+
+{d:"Vielen Dank für Ihr Verständnis.",
+ l:"ФИИ-лэн ДАНК фюа ИА фэа-ШТЭНТ-нис",
+ r:"Спасибо за понимание.", k:"dank",
+ w:"Золотая концовка письма-извинения. Благодаришь заранее за то, что человек не будет злиться.",
+ a:"Kein Problem, das kann passieren.",
+ b:"Danke, das freut mich zu hören."},
+
+{d:"Vielen Dank im Voraus.",
+ l:"ФИИ-лэн ДАНК им фо-РАУС",
+ r:"Заранее спасибо.", k:"dank",
+ w:"Стандартная концовка письма с просьбой. Пишется всегда, когда о чём-то просишь.",
+ a:"Ich melde mich bis Freitag.",
+ b:"Perfekt, vielen Dank im Voraus."},
+
+{d:"Entschuldigen Sie bitte die Verspätung.",
+ l:"энт-ШУЛЬ-ди-гэн зи БИ-тэ ди фэа-ШПЭЭ-тунг",
+ r:"Извините за опоздание.", k:"dank",
+ w:"Опоздал — скажи сразу и коротко, без длинных объяснений. Немцы ценят признание факта.",
+ a:"Kein Problem, wir haben gerade erst angefangen.",
+ b:"Trotzdem, es tut mir leid."},
+
+{d:"Das tut mir leid.",
+ l:"дас тут миа ЛАЙТ",
+ r:"Мне жаль / Сожалею.", k:"dank",
+ w:"Двойного назначения: и извинение за свой промах, и сочувствие чужой беде.",
+ a:"Meine Mutter liegt im Krankenhaus.",
+ b:"Oh, das tut mir leid."},
+
+{d:"Ich bitte um Entschuldigung.",
+ l:"ихь БИ-тэ ум энт-ШУЛЬ-ди-гунг",
+ r:"Прошу прощения.", k:"dank",
+ w:"Формальнее, чем Entschuldigung. Для письма и серьёзных ситуаций. Снова bitten um + Akk.",
+ a:"Das ist schon in Ordnung.",
+ b:"Ich werde besser aufpassen."},
+
+{d:"Vielen Dank für Ihre Geduld.",
+ l:"ФИИ-лэн ДАНК фюа ИИ-рэ гэ-ДУЛЬТ",
+ r:"Спасибо за терпение.", k:"dank",
+ w:"Когда человек долго ждал: в очереди, ответа на письмо, решения вопроса.",
+ a:"Gern, ich hatte ja Zeit.",
+ b:"Trotzdem hat es länger gedauert als geplant."},
+
+{d:"Ich weiß das sehr zu schätzen.",
+ l:"ихь вайс дас зэа цу ШЭ-цэн",
+ r:"Я это очень ценю.", k:"dank",
+ w:"Сильнее обычного спасибо. Конструкция wissen … zu + Infinitiv — уровень C1, и слышно.",
+ a:"Ich helfe doch gern.",
+ b:"Ich weiß das wirklich sehr zu schätzen."},
+
+{d:"Danke, dass Sie sich die Zeit genommen haben.",
+ l:"ДАН-кэ, дас зи зихь ди ЦАЙТ гэ-НО-мэн ХАА-бэн",
+ r:"Спасибо, что нашли время.", k:"dank",
+ w:"Идеальная концовка собеседования или разговора с занятым человеком.",
+ a:"Sehr gern, es war ein gutes Gespräch.",
+ b:"Das fand ich auch. Auf Wiedersehen."},
+
+{d:"Das ist sehr nett von Ihnen.",
+ l:"дас ист зэа НЭТ фон ИИ-нэн",
+ r:"Это очень мило с вашей стороны.", k:"dank",
+ w:"Тёплая реакция на любую услугу. Годится и с соседями, и в магазине.",
+ a:"Ich bringe Ihnen das Paket nach oben.",
+ b:"Oh, das ist sehr nett von Ihnen."}
+];
+
+PHR = PHR.concat([
+
+/* ===== СВОЁ МНЕНИЕ ===== */
+{d:"Meiner Meinung nach …",
+ l:"МАЙ-на МАЙ-нунг наах",
+ r:"По моему мнению …", k:"meinung",
+ w:"Базовая формула. Внимание на порядок слов: после неё сразу идёт глагол — Meiner Meinung nach IST das falsch.",
+ a:"Was denken Sie über Homeoffice?",
+ b:"Meiner Meinung nach ist das eine gute Lösung."},
+
+{d:"Ich bin der Meinung, dass …",
+ l:"ихь бин дэа МАЙ-нунг, дас",
+ r:"Я придерживаюсь мнения, что …", k:"meinung",
+ w:"Чуть весомее предыдущей. После dass глагол улетает в конец.",
+ a:"Und warum?",
+ b:"Ich bin der Meinung, dass man zu Hause konzentrierter arbeitet."},
+
+{d:"Aus meiner Sicht …",
+ l:"аус МАЙ-на ЗИХЬТ",
+ r:"С моей точки зрения …", k:"meinung",
+ w:"Хорошая замена, когда Meinung уже звучало дважды. Экзаменатор считает разнообразие.",
+ a:"Sehen das alle so?",
+ b:"Aus meiner Sicht überwiegen die Vorteile."},
+
+{d:"Ich halte es für sinnvoll, …",
+ l:"ихь ХАЛЬ-тэ эс фюа ЗИН-фоль",
+ r:"Я считаю разумным …", k:"meinung",
+ w:"Тренирует halten für + Akkusativ — «считать чем-то». Не путать с halten von — «думать о».",
+ a:"Was schlagen Sie vor?",
+ b:"Ich halte es für sinnvoll, zuerst das Team zu fragen."},
+
+{d:"Meiner Erfahrung nach …",
+ l:"МАЙ-на эа-ФАА-рунг наах",
+ r:"По моему опыту …", k:"meinung",
+ w:"Сильнее мнения: опираешься не на догадку, а на прожитое. На Sprechen это ценят.",
+ a:"Funktioniert das wirklich?",
+ b:"Meiner Erfahrung nach ja, wenn alle mitmachen."},
+
+{d:"Ich bin davon überzeugt, dass …",
+ l:"ихь бин да-ФОН юю-ба-ЦОЙКТ, дас",
+ r:"Я убеждён, что …", k:"meinung",
+ w:"Самая сильная форма. Заодно глагол с управлением: überzeugt sein von + Dativ.",
+ a:"Das klingt sehr entschieden.",
+ b:"Ich bin davon überzeugt, dass sich das lohnt."},
+
+{d:"Persönlich würde ich sagen, dass …",
+ l:"пэа-ЗЁЁН-лихь ВЮР-дэ ихь ЗАА-гэн, дас",
+ r:"Лично я бы сказал, что …", k:"meinung",
+ w:"Konjunktiv II делает мнение мягким и осторожным. Полезно, когда тема спорная.",
+ a:"Und wenn die Kollegen anders denken?",
+ b:"Persönlich würde ich sagen, dass beide Wege möglich sind."},
+
+{d:"Es kommt darauf an, ob …",
+ l:"эс комт да-РАУФ ан, оп",
+ r:"Всё зависит от того, …", k:"meinung",
+ w:"Спасает, когда однозначного ответа нет. И это твой глагол из первой иконки: ankommen auf + Akk.",
+ a:"Ist Schichtarbeit gut oder schlecht?",
+ b:"Es kommt darauf an, ob man sich daran gewöhnt."},
+
+{d:"Einerseits …, andererseits …",
+ l:"АЙ-на-зайтс, АН-да-ра-зайтс",
+ r:"С одной стороны …, с другой …", k:"meinung",
+ w:"Каркас взвешенного ответа. На Sprechen Teil 3 почти обязателен — показывает, что видишь обе стороны.",
+ a:"Wie stehen Sie zu Überstunden?",
+ b:"Einerseits verdient man mehr, andererseits leidet die Familie."},
+
+/* ===== СОГЛАСИЕ И НЕСОГЛАСИЕ ===== */
+{d:"Da stimme ich Ihnen völlig zu.",
+ l:"да ШТИ-мэ ихь ИИ-нэн ФЁЛЬ-лихь цу",
+ r:"Здесь я с вами полностью согласен.", k:"zustimm",
+ w:"zustimmen требует Dativ: ich stimme IHNEN zu. Приставка zu улетает в конец.",
+ a:"Ohne gute Kommunikation geht gar nichts.",
+ b:"Da stimme ich Ihnen völlig zu."},
+
+{d:"Das sehe ich genauso.",
+ l:"дас ЗЭЭ-э ихь гэ-НАУ-зо",
+ r:"Я вижу это точно так же.", k:"zustimm",
+ w:"Короткое живое согласие. Разговорнее, чем zustimmen, и звучит естественно.",
+ a:"Pünktlichkeit ist hier sehr wichtig.",
+ b:"Das sehe ich genauso."},
+
+{d:"Da haben Sie recht.",
+ l:"да ХАА-бэн зи РЭХЬТ",
+ r:"Тут вы правы.", k:"zustimm",
+ w:"recht haben пишется без артикля. Признать правоту собеседника — сильный ход, не слабость.",
+ a:"Am Anfang ist die Sprache das größte Hindernis.",
+ b:"Da haben Sie recht."},
+
+{d:"Das stimmt, aber …",
+ l:"дас ШТИМТ, АА-ба",
+ r:"Это верно, но …", k:"zustimm",
+ w:"Приём «сначала согласись, потом возрази». Разговор не превращается в спор.",
+ a:"Homeoffice spart Zeit.",
+ b:"Das stimmt, aber der Kontakt zum Team leidet."},
+
+{d:"Ich bin mir da nicht so sicher.",
+ l:"ихь бин миа да нихьт зо ЗИ-хьа",
+ r:"Я в этом не очень уверен.", k:"zustimm",
+ w:"Мягчайшее несогласие. Не отрицаешь — сомневаешься. Дверь для разговора остаётся открытой.",
+ a:"Jeder kann das in zwei Wochen lernen.",
+ b:"Ich bin mir da nicht so sicher."},
+
+{d:"Das sehe ich etwas anders.",
+ l:"дас ЗЭЭ-э ихь ЭТ-вас АН-дас",
+ r:"Я смотрю на это несколько иначе.", k:"zustimm",
+ w:"Слово etwas работает как подушка: не «совсем иначе», а «немного». Вежливо и уверенно одновременно.",
+ a:"Überstunden gehören einfach dazu.",
+ b:"Das sehe ich etwas anders."},
+
+{d:"Ich kann Ihnen leider nicht zustimmen.",
+ l:"ихь кан ИИ-нэн ЛАЙ-да нихьт ЦУ-шти-мэн",
+ r:"К сожалению, не могу с вами согласиться.", k:"zustimm",
+ w:"Прямое, но всё ещё вежливое несогласие. Слово leider обязательно — без него звучит резко.",
+ a:"Man braucht keine Weiterbildung.",
+ b:"Ich kann Ihnen leider nicht zustimmen."},
+
+{d:"Da muss ich widersprechen.",
+ l:"да мус ихь ви-да-ШПРЭ-хьэн",
+ r:"Здесь я вынужден возразить.", k:"zustimm",
+ w:"Сильное возражение для дискуссии. widersprechen тоже требует Dativ.",
+ a:"Erfahrung zählt mehr als Ausbildung.",
+ b:"Da muss ich widersprechen — beides gehört zusammen."},
+
+{d:"Im Großen und Ganzen ja, aber …",
+ l:"им ГРОО-сэн унт ГАН-цэн йаа, АА-ба",
+ r:"В целом да, но …", k:"zustimm",
+ w:"Частичное согласие одной формулой. Очень взрослое звучание для B2.",
+ a:"Digitalisierung macht alles einfacher.",
+ b:"Im Großen und Ganzen ja, aber nicht für alle."},
+
+/* ===== ВОПРОС СОБЕСЕДНИКУ ===== */
+{d:"Was hältst du davon? / Was halten Sie davon?",
+ l:"вас ХЭЛЬТСТ ду да-ФОН / вас ХАЛЬ-тэн зи да-ФОН",
+ r:"Что ты об этом думаешь? / Что вы об этом думаете?", k:"frage",
+ w:"Ключевая фраза и для экзамена, и для жизни. halten VON + Dativ — думать о. Не путать с halten FÜR — считать кем-то.",
+ a:"Wir könnten das Treffen online machen. Was hältst du davon?",
+ b:"Gute Idee, das spart allen die Fahrt."},
+
+{d:"Wie siehst du das? / Wie sehen Sie das?",
+ l:"ви ЗИИСТ ду дас / ви ЗЭЭ-эн зи дас",
+ r:"Как ты на это смотришь?", k:"frage",
+ w:"Короче и живее предыдущей. На Sprechen Teil 3 обязательно нужно спрашивать партнёра — за это дают баллы.",
+ a:"Ich finde den Vorschlag gut. Wie siehst du das?",
+ b:"Ich bin auch dafür."},
+
+{d:"Was meinst du dazu?",
+ l:"вас МАЙНСТ ду да-ЦУ",
+ r:"Что скажешь на это?", k:"frage",
+ w:"Самая разговорная из семьи. Для коллег и знакомых, не для официального письма.",
+ a:"Der Chef will die Pausen kürzen. Was meinst du dazu?",
+ b:"Ehrlich gesagt finde ich das nicht in Ordnung."},
+
+{d:"Hast du damit Erfahrung?",
+ l:"хаст ду да-МИТ эа-ФАА-рунг",
+ r:"У тебя есть с этим опыт?", k:"frage",
+ w:"Отличный ход: передаёшь слово собеседнику и одновременно узнаёшь полезное. Разговор оживает.",
+ a:"Ich überlege, eine Weiterbildung zu machen. Hast du damit Erfahrung?",
+ b:"Ja, ich habe letztes Jahr eine gemacht."},
+
+{d:"Wie läuft das bei euch?",
+ l:"ви ЛОЙФТ дас бай ойхь",
+ r:"А как это устроено у вас?", k:"frage",
+ w:"Живая бытовая фраза — про фирму, отдел, семью. Мгновенно превращает монолог в диалог.",
+ a:"Bei uns gibt es feste Schichten. Wie läuft das bei euch?",
+ b:"Wir können die Zeiten selbst wählen."},
+
+{d:"Siehst du das auch so?",
+ l:"ЗИИСТ ду дас аух зо",
+ r:"Ты тоже так считаешь?", k:"frage",
+ w:"Проверяешь, на одной ли вы волне. Полезно в середине аргумента.",
+ a:"Ohne Absprache geht das schief. Siehst du das auch so?",
+ b:"Absolut."},
+
+{d:"Und was sagst du dazu?",
+ l:"унт вас ЗАКСТ ду да-ЦУ",
+ r:"А ты что на это скажешь?", k:"frage",
+ w:"Простейший способ передать ход. Если на экзамене повисла пауза — говори это.",
+ a:"Ich habe meine Meinung gesagt. Und was sagst du dazu?",
+ b:"Ich sehe da noch einen anderen Punkt."},
+
+{d:"Wäre das für dich in Ordnung?",
+ l:"ВЭЭ-рэ дас фюа дихь ин ОРД-нунг",
+ r:"Тебя бы это устроило?", k:"frage",
+ w:"Согласование договорённости. Konjunktiv II делает предложение необязывающим.",
+ a:"Ich könnte am Freitag für dich einspringen. Wäre das für dich in Ordnung?",
+ b:"Ja, das wäre super."},
+
+/* ===== БЫТ В ДРЕЗДЕНЕ ===== */
+{d:"Ich hätte gern …",
+ l:"ихь ХЭ-тэ гэрн",
+ r:"Я бы хотел …", k:"alltag",
+ w:"Стандарт в магазине, пекарне, кафе. Ich will звучит грубо, ich hätte gern — вежливо.",
+ a:"Was darf es sein?",
+ b:"Ich hätte gern zwei Brötchen, bitte."},
+
+{d:"Können Sie mir sagen, wo … ist?",
+ l:"КЁ-нэн зи миа ЗАА-гэн, во … ист",
+ r:"Не подскажете, где находится …?", k:"alltag",
+ w:"Придаточное с wo: глагол уходит в конец. Вежливее, чем просто Wo ist …?",
+ a:"Können Sie mir sagen, wo die Apotheke ist?",
+ b:"Ja, gleich um die Ecke rechts."},
+
+{d:"Ich möchte einen Termin vereinbaren.",
+ l:"ихь МЁХЬ-тэ АЙ-нэн ТЭР-мин фэа-АЙН-баа-рэн",
+ r:"Я хотел бы записаться на приём.", k:"alltag",
+ w:"Врач, ведомство, парикмахер. Первая фраза телефонного разговора в Германии.",
+ a:"Gern. Waren Sie schon einmal bei uns?",
+ b:"Nein, ich bin neu in Dresden."},
+
+{d:"Wo muss ich mich melden?",
+ l:"во мус ихь михь МЭЛЬ-дэн",
+ r:"Куда мне обратиться?", k:"alltag",
+ w:"Спасает в любом учреждении, когда не знаешь, к какому окну идти.",
+ a:"Am Empfang im Erdgeschoss.",
+ b:"Vielen Dank."},
+
+{d:"Ich bin neu hier — könnten Sie mir kurz helfen?",
+ l:"ихь бин НОЙ хиа — КЁН-тэн зи миа курц ХЭЛЬ-фэн",
+ r:"Я здесь новенький — не поможете?", k:"alltag",
+ w:"Честно объясняет, почему ты чего-то не знаешь. Люди почти всегда включаются и помогают.",
+ a:"Natürlich, was brauchen Sie?",
+ b:"Ich weiß nicht, wo ich das Formular bekomme."},
+
+{d:"Können Sie mir das bitte aufschreiben?",
+ l:"КЁ-нэн зи миа дас БИ-тэ АУФ-шрай-бэн",
+ r:"Можете мне это записать?", k:"alltag",
+ w:"Спасение, когда на слух не разбираешь адрес, дату или название. Записанное потом переведёшь.",
+ a:"Ja klar, haben Sie einen Stift?",
+ b:"Hier bitte."},
+
+{d:"Wie viel macht das?",
+ l:"ви фииль махт дас",
+ r:"Сколько с меня?", k:"alltag",
+ w:"Живой разговорный вариант вместо книжного Wie viel kostet das?",
+ a:"Das macht acht Euro fünfzig.",
+ b:"Bitte sehr."},
+
+{d:"Ist hier noch frei?",
+ l:"ист хиа нох ФРАЙ",
+ r:"Здесь свободно?", k:"alltag",
+ w:"В кафе, в поезде, в аудитории на курсе. Три слова, а без них не сядешь.",
+ a:"Ja, bitte, setzen Sie sich.",
+ b:"Danke schön."}
+]);
+
+/* Слова из моих десяти текстов. Часть A: каркас доклада + работа + поиск работы. */
+var WORT2 = [
+
+/* ===== КАРКАС ДОКЛАДА ===== */
+{d:"heutzutage", l:"ХОЙТ-цу-таа-гэ", r:"в наши дни, сегодня", k:"rahmen",
+ b:"Heutzutage arbeiten viele Menschen im Homeoffice.", br:"В наши дни многие работают из дома."},
+{d:"heiß diskutiert werden", l:"хайс дис-ку-ТИИРТ ВЭА-дэн", r:"горячо обсуждаться", k:"rahmen",
+ b:"Dieses Thema wird zurzeit heiß diskutiert.", br:"Эта тема сейчас горячо обсуждается."},
+{d:"aus diesem Grund", l:"аус ДИИ-зэм ГРУНТ", r:"по этой причине", k:"rahmen",
+ b:"Aus diesem Grund habe ich dieses Thema gewählt.", br:"По этой причине я выбрал эту тему."},
+{d:"etw. aussuchen", l:"АУС-зуу-хэн", r:"выбирать, подбирать", k:"rahmen",
+ b:"Von den beiden Themen habe ich mir dieses ausgesucht.", br:"Из двух тем я выбрал себе эту."},
+{d:"Was mich betrifft, …", l:"вас михь бэ-ТРИФТ", r:"что касается меня, …", k:"rahmen",
+ b:"Was mich betrifft, ist ein gutes Team am wichtigsten.", br:"Что касается меня, важнее всего хорошая команда."},
+{d:"Es gibt verschiedene Möglichkeiten, wie …", l:"эс гипт фэа-ШИИ-дэ-нэ МЁЁК-лихь-кай-тэн, ви", r:"есть разные варианты, как …", k:"rahmen",
+ b:"Es gibt verschiedene Möglichkeiten, wie man das lösen kann.", br:"Есть разные варианты, как это можно решить."},
+{d:"auf etw. achten (Akk)", l:"АУФ ЭТ-вас АХ-тэн", r:"обращать внимание на что-то", k:"rahmen",
+ b:"Man kann auf das Gehalt achten.", br:"Можно обращать внимание на зарплату."},
+{d:"Wert legen auf + Akk", l:"ВЭАТ ЛЭЭ-гэн ауф", r:"придавать значение чему-то", k:"rahmen",
+ b:"Ich lege großen Wert auf ein gutes Betriebsklima.", br:"Я придаю большое значение хорошей атмосфере в коллективе."},
+{d:"Es kann sein, dass …", l:"эс кан ЗАЙН, дас", r:"может быть, что …", k:"rahmen",
+ b:"Es kann sein, dass damit auch Nachteile verbunden sind.", br:"Может быть, что с этим связаны и минусы."},
+{d:"nämlich", l:"НЭЭМ-лихь", r:"а именно", k:"rahmen",
+ b:"Es gibt einen Nachteil, nämlich viele Überstunden.", br:"Есть один минус, а именно — много переработок."},
+{d:"einhergehen mit + Dat", l:"айн-ХЭЭА-гее-эн мит", r:"идти рука об руку с чем-то", k:"rahmen",
+ b:"Gute Bezahlung geht oft mit Überstunden einher.", br:"Хорошая оплата часто идёт вместе с переработками."},
+{d:"ein erheblicher Nachteil", l:"айн эа-ХЭЭП-ли-хьа НААХ-тайль", r:"существенный недостаток", k:"rahmen",
+ b:"Trotzdem gibt es einen erheblichen Nachteil.", br:"Тем не менее есть существенный недостаток."},
+{d:"Zusammenfassend lässt sich feststellen, dass …", l:"цу-ЗА-мэн-фа-сэнт лэст зихь ФЭСТ-ште-лэн, дас", r:"подводя итог, можно констатировать, что …", k:"rahmen",
+ b:"Zusammenfassend lässt sich feststellen, dass beide Wege möglich sind.", br:"Подводя итог, можно констатировать, что возможны оба пути."},
+{d:"die Vorteile überwiegen die Nachteile", l:"ди ФОА-тай-лэ юю-ба-ВИИ-гэн ди НААХ-тай-лэ", r:"плюсы перевешивают минусы", k:"rahmen",
+ b:"Insgesamt überwiegen die Vorteile die Nachteile.", br:"В целом плюсы перевешивают минусы."},
+{d:"sich nicht voneinander trennen lassen", l:"зихь нихьт фон-айн-АН-да ТРЭ-нэн ЛА-сэн", r:"быть неотделимым друг от друга", k:"rahmen",
+ b:"Beides lässt sich nicht voneinander trennen.", br:"Одно от другого не отделить."},
+{d:"Kompromisse eingehen", l:"ком-про-МИ-сэ АЙН-гее-эн", r:"идти на компромиссы (Duden: eingehen, а не machen)", k:"rahmen",
+ b:"Jeder muss bereit sein, Kompromisse einzugehen.", br:"Каждый должен быть готов идти на компромиссы."},
+{d:"Jeder muss für sich die beste Lösung finden.", l:"ЙЭЭ-да мус фюа зихь ди БЭС-тэ ЛЁЁ-зунг ФИН-дэн", r:"Каждый должен найти для себя лучшее решение.", k:"rahmen",
+ b:"Es gibt keinen Königsweg — jeder muss für sich die beste Lösung finden.", br:"Единого рецепта нет — каждый должен найти для себя лучшее решение."},
+{d:"Vielen Dank für Ihre Aufmerksamkeit.", l:"ФИИ-лэн ДАНК фюа ИИ-рэ АУФ-мэак-заам-кайт", r:"Большое спасибо за внимание. (короче и чище, чем «fürs Zuhören und die Aufmerksamkeit» — там смысл дублируется)", k:"rahmen",
+ b:"Das ist das Ende meines Vortrags. Vielen Dank für Ihre Aufmerksamkeit.", br:"На этом мой доклад окончен. Большое спасибо за внимание."},
+{d:"die Qual der Wahl haben", l:"ди КВААЛЬ дэа ВААЛЬ ХАА-бэн", r:"мучиться от избытка выбора", k:"rahmen",
+ b:"Bei so vielen Angeboten hat man die Qual der Wahl.", br:"При таком количестве предложений глаза разбегаются."},
+{d:"darüber hinaus", l:"да-РЮЮ-ба хи-НАУС", r:"кроме того, сверх того", k:"rahmen",
+ b:"Darüber hinaus spart man viel Zeit.", br:"Кроме того, экономится много времени."},
+
+/* ===== РАБОТА И УСЛОВИЯ ===== */
+{d:"der Arbeitgeber, -", l:"дэа АР-байт-гее-ба", r:"работодатель", k:"arbeit2",
+ b:"Ich suche einen zuverlässigen Arbeitgeber.", br:"Я ищу надёжного работодателя."},
+{d:"das Betriebsklima", l:"дас бэ-ТРИИПС-клии-ма", r:"атмосфера в коллективе", k:"arbeit2",
+ b:"Das Betriebsklima ist bei uns sehr angenehm.", br:"Атмосфера в коллективе у нас очень приятная."},
+{d:"flache Hierarchien", l:"ФЛА-хэ хи-э-раа-ХЬИИ-эн", r:"плоские иерархии", k:"arbeit2",
+ b:"In Start-ups gibt es meist flache Hierarchien.", br:"В стартапах обычно плоские иерархии."},
+{d:"das Gehalt, ¨-er", l:"дас гэ-ХАЛЬТ", r:"оклад, зарплата (служащего)", k:"arbeit2",
+ b:"Ein hohes Gehalt ist für mich besonders wichtig.", br:"Высокий оклад для меня особенно важен."},
+{d:"die Bezahlung", l:"ди бэ-ЦАА-лунг", r:"оплата труда", k:"arbeit2",
+ b:"Die Bezahlung ist in dieser Branche gut.", br:"Оплата в этой отрасли хорошая."},
+{d:"das Lohnniveau", l:"дас ЛООН-ни-воо", r:"уровень оплаты труда", k:"arbeit2",
+ b:"Mir gefällt das hohe Lohnniveau in diesem Bereich.", br:"Мне нравится высокий уровень оплаты в этой сфере."},
+{d:"der Arbeitsweg, -e", l:"дэа АР-байтс-веек", r:"дорога на работу", k:"arbeit2",
+ b:"Ein kurzer Arbeitsweg spart jeden Tag eine Stunde.", br:"Короткая дорога на работу экономит час в день."},
+{d:"das Arbeitsumfeld", l:"дас АР-байтс-ум-фэльт", r:"рабочая среда, окружение", k:"arbeit2",
+ b:"Man kann ein gutes Arbeitsumfeld aktiv gestalten.", br:"Хорошую рабочую среду можно активно создавать."},
+{d:"unregelmäßige Arbeitszeiten", l:"УН-рее-гэль-мээ-си-гэ АР-байтс-цай-тэн", r:"нерегулярный график", k:"arbeit2",
+ b:"Er hat unregelmäßige Arbeitszeiten, zum Teil nachts.", br:"У него нерегулярный график, частично ночью."},
+{d:"sich anpassen an + Akk", l:"зихь АН-па-сэн ан", r:"приспосабливаться к чему-то", k:"arbeit2",
+ b:"Man muss sich an andere Zeitzonen anpassen.", br:"Приходится подстраиваться под другие часовые пояса."},
+{d:"die Zeitzone, -n", l:"ди ЦАЙТ-цоо-нэ", r:"часовой пояс", k:"arbeit2",
+ b:"Das Team arbeitet in drei Zeitzonen.", br:"Команда работает в трёх часовых поясах."},
+{d:"mitten in der Nacht", l:"МИ-тэн ин дэа НАХТ", r:"посреди ночи", k:"arbeit2",
+ b:"Manche Meetings finden mitten in der Nacht statt.", br:"Некоторые созвоны проходят посреди ночи."},
+{d:"zielstrebig", l:"ЦИИЛЬ-штрее-бихь", r:"целеустремлённый", k:"arbeit2",
+ b:"Seine Kollegen sind alle sehr zielstrebig.", br:"Его коллеги все очень целеустремлённые."},
+{d:"der Anhänger, - / die Anhängerin", l:"дэа АН-хэн-га", r:"сторонник, приверженец", k:"arbeit2",
+ b:"Er ist ein absoluter Anhänger neuer Technologien.", br:"Он абсолютный приверженец новых технологий."},
+{d:"beeindrucken", l:"бэ-АЙН-дру-кэн", r:"впечатлять", k:"arbeit2",
+ b:"Besonders beeindrucken mich seine Arbeitskollegen.", br:"Особенно впечатляют меня его коллеги."},
+{d:"das Vorbild, -er", l:"дас ФОА-бильт", r:"образец, пример для подражания", k:"arbeit2",
+ b:"Mein älterer Bruder ist mein Vorbild.", br:"Мой старший брат — мой пример."},
+{d:"das Umfeld", l:"дас УМ-фэльт", r:"окружение, среда", k:"arbeit2",
+ b:"Eine Person aus meinem Umfeld hat mich stark beeinflusst.", br:"Человек из моего окружения сильно на меня повлиял."},
+{d:"beeinflussen", l:"бэ-АЙН-флу-сэн", r:"влиять на что-то (Akk, без предлога!)", k:"arbeit2",
+ b:"Das hat meine Berufswahl stark beeinflusst.", br:"Это сильно повлияло на мой выбор профессии."},
+{d:"die Berufswahl", l:"ди бэ-РУУФС-вааль", r:"выбор профессии", k:"arbeit2",
+ b:"Bei der Berufswahl spielt das Gehalt eine Rolle.", br:"При выборе профессии зарплата играет роль."},
+{d:"die berufliche Entwicklung", l:"ди бэ-РУУФ-ли-хьэ энт-ВИК-лунг", r:"профессиональное развитие", k:"arbeit2",
+ b:"Ich stehe am Anfang meiner beruflichen Entwicklung.", br:"Я в начале своего профессионального пути."},
+{d:"geistig gefordert sein", l:"ГАЙС-тихь гэ-ФОР-дэат зайн", r:"быть занятым умственным трудом", k:"arbeit2",
+ b:"Ist der Geist gefordert oder braucht es praktische Fähigkeiten?", br:"Требуется работа головой или практические навыки?"},
+{d:"praktische Fähigkeiten", l:"ПРАК-ти-шэ ФЭЭ-ихь-кай-тэн", r:"практические навыки", k:"arbeit2",
+ b:"Für diesen Beruf braucht man praktische Fähigkeiten.", br:"Для этой профессии нужны практические навыки."},
+{d:"anstrengend", l:"АН-штрэн-гэнт", r:"утомительный, напряжённый", k:"arbeit2",
+ b:"Allerdings kann das sehr anstrengend sein.", br:"Правда, это может быть очень утомительно."},
+{d:"auf Dienstreisen gehen", l:"ауф ДИИНСТ-рай-зэн ГЭЭ-эн", r:"ездить в командировки", k:"arbeit2",
+ b:"Man muss häufig auf Dienstreisen gehen.", br:"Приходится часто ездить в командировки."},
+{d:"häufig", l:"ХОЙ-фихь", r:"часто", k:"arbeit2",
+ b:"Solche Fehler passieren häufig.", br:"Такие ошибки случаются часто."},
+{d:"vermutlich", l:"фэа-МУУТ-лихь", r:"предположительно, вероятно", k:"arbeit2",
+ b:"Vermutlich dauert das länger als geplant.", br:"Вероятно, это продлится дольше, чем планировалось."},
+{d:"sich selbstständig machen", l:"зихь ЗЭЛЬПСТ-штэн-дихь МА-хэн", r:"открыть своё дело (а «selbstständig arbeiten» — просто работать без опеки, в найме!)", k:"arbeit2",
+ b:"Nach fünf Jahren im Betrieb möchte ich mich selbstständig machen.", br:"После пяти лет в фирме я хочу открыть своё дело."},
+{d:"angestellt sein", l:"АН-гэ-штэльт зайн", r:"быть в найме", k:"arbeit2",
+ b:"Fünf Jahre war ich bei einer Computerfirma angestellt.", br:"Пять лет я работал по найму в компьютерной фирме."},
+
+/* ===== ПОИСК РАБОТЫ И СОБЕСЕДОВАНИЕ ===== */
+{d:"das Vorgehen bei der Arbeitssuche", l:"дас ФОА-гее-эн бай дэа АР-байтс-зуу-хэ", r:"порядок действий при поиске работы", k:"bewerb",
+ b:"Das Vorgehen bei der Arbeitssuche ist überall anders.", br:"Порядок действий при поиске работы везде разный."},
+{d:"sich bewerben um + Akk / bei + Dat", l:"зихь бэ-ВЭА-бэн ум / бай", r:"подавать заявку на / в", k:"bewerb",
+ b:"Ich habe mich bei einer Logistikfirma beworben.", br:"Я подавался в логистическую фирму."},
+{d:"der Bewerber, - / die Bewerberin", l:"дэа бэ-ВЭА-ба", r:"соискатель, кандидат", k:"bewerb",
+ b:"Es gibt sehr viele gute Bewerber.", br:"Очень много хороших кандидатов."},
+{d:"das Bewerbungsgespräch, -e", l:"дас бэ-ВЭА-бунгс-гэ-шпрээхь", r:"собеседование", k:"bewerb",
+ b:"Das Bewerbungsgespräch dauerte eine halbe Stunde.", br:"Собеседование длилось полчаса."},
+{d:"die Voraussetzungen erfüllen", l:"ди фо-РАУС-зэ-цун-гэн эа-ФЮ-лэн", r:"отвечать требованиям", k:"bewerb",
+ b:"Sie erfüllt alle Voraussetzungen für die Stelle.", br:"Она отвечает всем требованиям для этой должности."},
+{d:"positiv auffallen", l:"ПОО-зи-тииф АУФ-фа-лэн", r:"выгодно выделиться", k:"bewerb",
+ b:"Um die Stelle zu bekommen, muss ich positiv auffallen.", br:"Чтобы получить место, мне нужно выгодно выделиться."},
+{d:"genommen werden", l:"гэ-НО-мэн ВЭА-дэн", r:"быть принятым (на работу)", k:"bewerb",
+ b:"Leider wurde ich nicht genommen.", br:"К сожалению, меня не взяли."},
+{d:"ausreichend sein", l:"АУС-рай-хьэнт зайн", r:"быть достаточным", k:"bewerb",
+ b:"Zwei Sprachen waren nicht ausreichend.", br:"Двух языков оказалось недостаточно."},
+{d:"das Zertifikat, -e", l:"дас цэр-ти-фи-КААТ", r:"сертификат", k:"bewerb",
+ b:"Ich bringe mehrere Zertifikate mit.", br:"Я приношу с собой несколько сертификатов."},
+{d:"die Erfahrung in der Praxis", l:"ди эа-ФАА-рунг ин дэа ПРАК-сис", r:"практический опыт", k:"bewerb",
+ b:"Erfahrung in der Praxis zählt oft mehr als Theorie.", br:"Практический опыт часто ценится выше теории."},
+{d:"die Beurteilung, -en", l:"ди бэ-УА-тай-лунг", r:"характеристика, оценка (от работодателя)", k:"bewerb",
+ b:"Er bringt eine sehr gute Beurteilung mit.", br:"Он приносит очень хорошую характеристику."},
+{d:"das Führungszeugnis", l:"дас ФЮЮ-рунгс-цойк-нис", r:"справка о несудимости", k:"bewerb",
+ b:"Für diese Stelle braucht man ein Führungszeugnis.", br:"Для этой должности нужна справка о несудимости."},
+{d:"das Gesundheitszeugnis", l:"дас гэ-ЗУНТ-хайтс-цойк-нис", r:"медицинская справка", k:"bewerb",
+ b:"Ohne Gesundheitszeugnis darf man nicht anfangen.", br:"Без медсправки начать нельзя."},
+{d:"der Führerschein, -e", l:"дэа ФЮЮ-ра-шайн", r:"водительские права", k:"bewerb",
+ b:"Sie wollten nicht nur den Führerschein sehen.", br:"Они хотели видеть не только права."},
+{d:"die Karriereperspektiven", l:"ди ка-ри-ЭЭ-рэ-пэрс-пэк-тии-вэн", r:"карьерные перспективы", k:"bewerb",
+ b:"Ich sollte nach Karriereperspektiven fragen.", br:"Мне стоит спросить о карьерных перспективах."},
+{d:"von Vorteil sein", l:"фон ФОА-тайль зайн", r:"быть плюсом, преимуществом", k:"bewerb",
+ b:"Es ist von Vorteil, wenn man pünktlich kommt.", br:"Пунктуальность — это плюс."},
+{d:"die Besonderheit, -en", l:"ди бэ-ЗОН-да-хайт", r:"особенность", k:"bewerb",
+ b:"In jedem Land gibt es Besonderheiten, die zu beachten sind.", br:"В каждой стране есть особенности, которые надо учитывать."},
+{d:"beachten", l:"бэ-АХ-тэн", r:"учитывать, принимать во внимание", k:"bewerb",
+ b:"Diese Regel muss man unbedingt beachten.", br:"Это правило обязательно надо учитывать."},
+{d:"von großem Nutzen sein", l:"фон ГРОО-сэм НУ-цэн зайн", r:"быть очень полезным", k:"bewerb",
+ b:"Eine gute Vorbereitung ist von großem Nutzen.", br:"Хорошая подготовка очень полезна."},
+{d:"vorab", l:"фоа-АП", r:"заранее, предварительно", k:"bewerb",
+ b:"Man sollte sich vorab informieren.", br:"Стоит заранее навести справки."},
+{d:"sich auskennen in + Dat", l:"зихь АУС-кэ-нэн ин", r:"хорошо разбираться в чём-то", k:"bewerb",
+ b:"Ich kenne mich gut in der Ukraine aus.", br:"Я хорошо ориентируюсь в Украине."},
+{d:"eine Riesenauswahl", l:"АЙ-нэ РИИ-зэн-аус-вааль", r:"огромный выбор", k:"bewerb",
+ b:"Es gibt eine Riesenauswahl an Kandidaten.", br:"Есть огромный выбор кандидатов."},
+{d:"so viele wie Sand am Meer", l:"зо ФИИ-лэ ви ЗАНТ ам МЭЭА", r:"хоть отбавляй, как песка на берегу", k:"bewerb",
+ b:"Es gibt so viele Möglichkeiten wie Sand am Meer.", br:"Возможностей — хоть отбавляй."}
+];
+
+/* Часть B: продукт и бизнес-идея + аргументация письма + ответ на жалобу (добор). */
+WORT2 = WORT2.concat([
+
+/* ===== ПРОДУКТ, УСЛУГА, БИЗНЕС-ИДЕЯ ===== */
+{d:"die Dienstleistung, -en", l:"ди ДИИНСТ-лай-стунг", r:"услуга", k:"produkt",
+ b:"Ich beschreibe ein Produkt oder eine Dienstleistung.", br:"Я описываю продукт или услугу."},
+{d:"Es handelt sich um + Akk", l:"эс ХАН-дэльт зихь ум", r:"речь идёт о …", k:"produkt",
+ b:"Es handelt sich um ein Smartphone.", br:"Речь идёт о смартфоне."},
+{d:"sowohl … als auch …", l:"зо-ВООЛЬ … альс АУХ", r:"как …, так и …", k:"produkt",
+ b:"Ich nutze es sowohl privat als auch beruflich.", br:"Я пользуюсь им как в личных, так и в рабочих целях."},
+{d:"umgehen mit + Dat", l:"УМ-гее-эн мит", r:"обращаться с чем-то, уметь пользоваться", k:"produkt",
+ b:"Wenn ich gut mit dem Gerät umgehen kann, ist das ein klarer Vorteil.", br:"Если я умею обращаться с прибором — это явный плюс."},
+{d:"bewusst mit etw. umgehen", l:"бэ-ВУСТ мит ЭТ-вас УМ-гее-эн", r:"осознанно пользоваться чем-то", k:"produkt",
+ b:"Es ist wichtig, bewusst mit dem Smartphone umzugehen.", br:"Важно осознанно пользоваться смартфоном."},
+{d:"sich ablenken lassen", l:"зихь АП-лэн-кэн ЛА-сэн", r:"давать себя отвлечь", k:"produkt",
+ b:"Man kann sich leicht ablenken lassen.", br:"Легко дать себя отвлечь."},
+{d:"ständig", l:"ШТЭН-дихь", r:"постоянно, всё время", k:"produkt",
+ b:"Man sollte es nicht ständig benutzen.", br:"Не стоит пользоваться им постоянно."},
+{d:"nützlich", l:"НЮЦ-лихь", r:"полезный", k:"produkt",
+ b:"Für mich ist das Gerät sehr nützlich.", br:"Для меня этот прибор очень полезен."},
+{d:"etw. anbieten", l:"АН-бии-тэн", r:"предлагать (услугу, товар)", k:"produkt",
+ b:"Meine Idee ist, einen kleinen Computerservice anzubieten.", br:"Моя идея — предложить небольшой компьютерный сервис."},
+{d:"die Geschäftsidee, -n", l:"ди гэ-ШЭФТС-и-дее", r:"бизнес-идея", k:"produkt",
+ b:"Ich halte diese Geschäftsidee für realistisch.", br:"Я считаю эту бизнес-идею реалистичной."},
+{d:"die Startkosten", l:"ди ШТАРТ-кос-тэн", r:"стартовые затраты", k:"produkt",
+ b:"Für diese Idee entstehen keine hohen Startkosten.", br:"Для этой идеи не возникает больших стартовых затрат."},
+{d:"der Bedarf an + Dat", l:"дэа бэ-ДАРФ ан", r:"потребность, спрос на что-то", k:"produkt",
+ b:"Außerdem besteht ein großer Bedarf an solchen Dienstleistungen.", br:"К тому же на такие услуги есть большой спрос."},
+{d:"bereit sein, etw. zu tun", l:"бэ-РАЙТ зайн", r:"быть готовым что-то сделать", k:"produkt",
+ b:"Zugleich sind sie bereit, dafür zu zahlen.", br:"При этом они готовы за это платить."},
+{d:"zugleich", l:"цу-ГЛАЙХЬ", r:"одновременно, при этом", k:"produkt",
+ b:"Zugleich steigen die Kosten.", br:"При этом растут расходы."},
+{d:"die Zukunftschancen", l:"ди ЦУУ-кунфтс-шан-сэн", r:"перспективы на будущее", k:"produkt",
+ b:"Diese Idee hat gute Zukunftschancen.", br:"У этой идеи хорошие перспективы."},
+{d:"zu jdm. passen", l:"цу ЙЭЭ-ман-дэм ПА-сэн", r:"подходить кому-то", k:"produkt",
+ b:"Die Idee passt gut zu meinen Fähigkeiten.", br:"Идея хорошо подходит под мои способности."},
+{d:"jdm. etw. beibringen", l:"БАЙ-брин-гэн", r:"научить кого-то чему-то (в речи проще, чем канцелярское befähigen)", k:"produkt",
+ b:"Ich bringe älteren Menschen bei, mit dem Computer umzugehen.", br:"Я учу пожилых людей обращаться с компьютером."},
+{d:"die Unterstützung im Alltag", l:"ди УН-та-штю-цунг им АЛЬ-таак", r:"поддержка в быту", k:"produkt",
+ b:"Viele Menschen brauchen Unterstützung im Alltag.", br:"Многим нужна помощь в повседневных делах."},
+
+/* ===== АРГУМЕНТАЦИЯ ПИСЬМА ===== */
+{d:"eine wichtige Rolle spielen", l:"АЙ-нэ ВИХЬ-ти-гэ РО-лэ ШПИИ-лэн", r:"играть важную роль", k:"argum2",
+ b:"Dieses Thema spielt im Arbeitsalltag eine wichtige Rolle.", br:"Эта тема играет важную роль в рабочих буднях."},
+{d:"der Arbeitsalltag", l:"дэа АР-байтс-аль-таак", r:"рабочие будни", k:"argum2",
+ b:"Im Arbeitsalltag zählen vor allem klare Absprachen.", br:"В рабочих буднях важнее всего чёткие договорённости."},
+{d:"die Zusammenarbeit im Team", l:"ди цу-ЗА-мэн-ар-байт им ТИИМ", r:"командное взаимодействие", k:"argum2",
+ b:"Das beeinflusst die Zusammenarbeit im Team.", br:"Это влияет на взаимодействие в команде."},
+{d:"Kosten reduzieren", l:"КОС-тэн ре-ду-ЦИИ-рэн", r:"снижать расходы", k:"argum2",
+ b:"Dadurch können Kosten reduziert werden.", br:"Благодаря этому можно снизить расходы."},
+{d:"Arbeitsprozesse effizienter gestalten", l:"АР-байтс-про-цэ-сэ э-фи-ЦИ-эн-та гэ-ШТАЛЬ-тэн", r:"сделать рабочие процессы эффективнее", k:"argum2",
+ b:"So lassen sich Arbeitsprozesse effizienter gestalten.", br:"Так можно сделать процессы эффективнее."},
+{d:"die Motivation der Mitarbeitenden", l:"ди мо-ти-ва-ЦИ-ООН дэа МИТ-ар-бай-тэн-дэн", r:"мотивация сотрудников", k:"argum2",
+ b:"Das kann die Motivation der Mitarbeitenden deutlich verbessern.", br:"Это может заметно повысить мотивацию сотрудников."},
+{d:"deutlich", l:"ДОЙТ-лихь", r:"заметно, существенно", k:"argum2",
+ b:"Die Zahlen sind deutlich gestiegen.", br:"Показатели заметно выросли."},
+{d:"Ein Grund dafür liegt darin, dass …", l:"айн ГРУНТ да-ФЮЮА лиигт да-РИН, дас", r:"одна из причин заключается в том, что …", k:"argum2",
+ b:"Ein Grund dafür liegt darin, dass die Absprachen fehlen.", br:"Одна из причин в том, что не хватает согласований."},
+{d:"aus meiner Sicht", l:"аус МАЙ-на ЗИХЬТ", r:"с моей точки зрения", k:"argum2",
+ b:"Besonders wichtig ist dabei aus meiner Sicht die Transparenz.", br:"Особенно важна, на мой взгляд, прозрачность."},
+{d:"jdm. zugutekommen", l:"цу-ГУУ-тэ-ко-мэн", r:"идти на пользу кому-то", k:"argum2",
+ b:"Das kommt allen Mitarbeitenden zugute.", br:"Это идёт на пользу всем сотрудникам."},
+{d:"der Teamgeist", l:"дэа ТИИМ-гайст", r:"командный дух", k:"argum2",
+ b:"Dadurch wird der Teamgeist gestärkt.", br:"Благодаря этому укрепляется командный дух."},
+{d:"stärken", l:"ШТЭА-кэн", r:"укреплять", k:"argum2",
+ b:"Gemeinsame Projekte stärken das Vertrauen.", br:"Совместные проекты укрепляют доверие."},
+{d:"einen Trend widerspiegeln", l:"АЙ-нэн ТРЭНТ ВИИ-да-шпии-гэльн", r:"отражать тенденцию", k:"argum2",
+ b:"Diese Idee spiegelt einen wichtigen Trend wider.", br:"Эта идея отражает важную тенденцию."},
+{d:"eine Maßnahme einführen / umsetzen", l:"АЙ-нэ МААС-наа-мэ АЙН-фюю-рэн / УМ-зэ-цэн", r:"вводить / реализовывать меру", k:"argum2",
+ b:"Immer mehr Unternehmen setzen solche Maßnahmen um.", br:"Всё больше фирм реализуют такие меры."},
+{d:"gute Ergebnisse erzielen", l:"ГУУ-тэ эа-ГЭЭП-ни-сэ эа-ЦИИ-лэн", r:"добиваться хороших результатов", k:"argum2",
+ b:"Das Unternehmen hat gute Ergebnisse erzielt.", br:"Компания добилась хороших результатов."},
+{d:"die Branche, -n", l:"ди БРААН-шэ", r:"отрасль", k:"argum2",
+ b:"In unserer Branche ist das üblich.", br:"В нашей отрасли это обычное дело."},
+{d:"jedoch", l:"йе-ДОХ", r:"однако (книжное, вместо aber)", k:"argum2",
+ b:"Jedoch gibt es auch einen erheblichen Nachteil.", br:"Однако есть и существенный минус."},
+{d:"sich eingeschränkt fühlen", l:"зихь АЙН-гэ-шрэнкт ФЮЮ-лэн", r:"чувствовать себя ограниченным", k:"argum2",
+ b:"Die Mitarbeitenden fühlen sich eingeschränkt.", br:"Сотрудники чувствуют себя стеснёнными."},
+{d:"die Motivation sinkt", l:"ди мо-ти-ва-ЦИ-ООН ЗИНКТ", r:"мотивация падает", k:"argum2",
+ b:"Ohne Anerkennung sinkt die Motivation schnell.", br:"Без признания мотивация быстро падает."},
+{d:"insofern … als …", l:"ин-зо-ФЭРН … альс", r:"постольку …, поскольку …", k:"argum2",
+ b:"Das ist insofern wichtig, als es alle betrifft.", br:"Это важно постольку, поскольку касается всех."},
+
+/* ===== ОТВЕТ НА ЖАЛОБУ: ДОБОР ===== */
+{d:"Wir verstehen Ihren Ärger.", l:"виа фэа-ШТЭЭ-эн ИИ-рэн ЭА-га", r:"Мы понимаем ваше возмущение.", k:"ba2",
+ b:"Vielen Dank für Ihre E-Mail. Wir verstehen Ihren Ärger.", br:"Спасибо за письмо. Мы понимаем ваше возмущение."},
+{d:"aufgrund + Gen", l:"АУФ-грунт", r:"по причине, из-за (официальное)", k:"ba2",
+ b:"Aufgrund eines internen Fehlers kam es zu Verzögerungen.", br:"Из-за внутренней ошибки возникли задержки."},
+{d:"der Systemfehler", l:"дэа зюс-ТЭЭМ-фээ-ла", r:"системный сбой", k:"ba2",
+ b:"Aufgrund eines Systemfehlers wurde die Bestellung nicht bearbeitet.", br:"Из-за системного сбоя заказ не был обработан."},
+{d:"der Produktionsfehler", l:"дэа про-дук-ЦИ-ООНС-фээ-ла", r:"производственный дефект", k:"ba2",
+ b:"Aufgrund eines Produktionsfehlers entsprach die Ware nicht dem Standard.", br:"Из-за производственного дефекта товар не соответствовал стандарту."},
+{d:"der Planungsfehler", l:"дэа ПЛАА-нунгс-фээ-ла", r:"ошибка планирования", k:"ba2",
+ b:"Aufgrund eines Planungsfehlers kam es zu dieser Situation.", br:"Из-за ошибки планирования возникла эта ситуация."},
+{d:"etw. bearbeiten", l:"бэ-АР-бай-тэн", r:"обрабатывать (заказ, заявку)", k:"ba2",
+ b:"Ihre Bestellung wurde nicht rechtzeitig bearbeitet.", br:"Ваш заказ не был обработан вовремя."},
+{d:"rechtzeitig", l:"РЭХЬТ-цай-тихь", r:"своевременно", k:"ba2",
+ b:"Die Lieferung kam nicht rechtzeitig an.", br:"Поставка пришла не вовремя."},
+{d:"in Rechnung stellen", l:"ин РЭХЬ-нунг ШТЭ-лэн", r:"выставить в счёт", k:"ba2",
+ b:"Ihnen wurde ein zu hoher Betrag in Rechnung gestellt.", br:"Вам выставили завышенную сумму."},
+{d:"der Ersatz", l:"дэа эа-ЗАЦ", r:"замена", k:"ba2",
+ b:"Ersatz wird Ihnen unverzüglich zugesandt.", br:"Замена будет вам незамедлительно выслана."},
+{d:"die Rückerstattung", l:"ди РЮК-эа-шта-тунг", r:"возврат денег", k:"ba2",
+ b:"Wir gewähren Ihnen eine vollständige Rückerstattung.", br:"Мы предоставляем вам полный возврат."},
+{d:"vollständig", l:"ФОЛЬ-штэн-дихь", r:"полный, целиком", k:"ba2",
+ b:"Der Betrag wird vollständig erstattet.", br:"Сумма будет возвращена полностью."},
+{d:"der zu viel gezahlte Betrag", l:"дэа цу ФИИЛЬ гэ-ЦААЛЬ-тэ бэ-ТРААК", r:"переплаченная сумма", k:"ba2",
+ b:"Wir erstatten Ihnen den zu viel gezahlten Betrag.", br:"Мы вернём вам переплаченную сумму."},
+{d:"oberste Priorität haben", l:"ОО-бас-тэ при-о-ри-ТЭЭТ ХАА-бэн", r:"иметь высший приоритет", k:"ba2",
+ b:"Unsere Kunden haben oberste Priorität.", br:"Наши клиенты — высший приоритет."},
+{d:"den bestmöglichen Service bieten", l:"дэн БЭСТ-мёёк-ли-хьэн ЗЁА-вис БИИ-тэн", r:"предоставлять наилучший сервис", k:"ba2",
+ b:"Wir sind bestrebt, Ihnen den bestmöglichen Service zu bieten.", br:"Мы стремимся предоставить вам наилучший сервис."},
+{d:"bei Rückfragen", l:"бай РЮК-фраа-гэн", r:"при возникновении вопросов", k:"ba2",
+ b:"Bei Rückfragen stehen wir Ihnen gerne zur Verfügung.", br:"При возникновении вопросов мы к вашим услугам."},
+{d:"zur Verfügung stehen", l:"цуа фэа-ФЮЮ-гунг ШТЭЭ-эн", r:"быть в распоряжении, к услугам", k:"ba2",
+ b:"Ich stehe Ihnen jederzeit zur Verfügung.", br:"Я всегда в вашем распоряжении."},
+{d:"eine Wiederholung verhindern", l:"АЙ-нэ ВИИ-да-ХОО-лунг фэа-ХИН-дэан", r:"не допустить повторения", k:"ba2",
+ b:"Um eine Wiederholung künftig zu verhindern, prüfen wir alles doppelt.", br:"Чтобы впредь не допустить повторения, мы всё перепроверяем."},
+{d:"eine Prüfung durchführen", l:"АЙ-нэ ПРЮЮ-фунг ДУРХЬ-фюю-рэн", r:"проводить проверку", k:"ba2",
+ b:"Wir führen regelmäßig technische Prüfungen durch.", br:"Мы регулярно проводим технические проверки."},
+{d:"das Personal aufstocken", l:"дас пэр-зо-НААЛЬ АУФ-што-кэн", r:"увеличить штат", k:"ba2",
+ b:"Wir haben das Personal aufgestockt.", br:"Мы увеличили штат."},
+{d:"Vorfälle vermeiden", l:"ФОА-фэ-лэ фэа-МАЙ-дэн", r:"избегать подобных случаев", k:"ba2",
+ b:"Wir werden alles tun, um solche Vorfälle künftig zu vermeiden.", br:"Мы сделаем всё, чтобы впредь избегать таких случаев."},
+{d:"jdn. zufriedenstellen", l:"цу-ФРИИ-дэн-ште-лэн", r:"удовлетворить кого-то", k:"ba2",
+ b:"Wir sind stets bestrebt, Sie zufriedenzustellen.", br:"Мы всегда стремимся вас удовлетворить."},
+{d:"der Auftrag, ¨-e", l:"дэа АУФ-траак", r:"заказ, поручение", k:"ba2",
+ b:"Ein verantwortlicher Mitarbeiter koordiniert alle Aufträge persönlich.", br:"Ответственный сотрудник лично координирует все заказы."},
+{d:"schnellstmöglich", l:"ШНЭЛЬСТ-мёёк-лихь", r:"как можно скорее", k:"ba2",
+ b:"Die fehlenden Artikel werden schnellstmöglich nachgeliefert.", br:"Недостающие позиции будут допоставлены как можно скорее."},
+{d:"treu / die treue Kundin", l:"ТРОЙ / ди ТРОЙ-э КУН-дин", r:"верный / постоянная клиентка", k:"ba2",
+ b:"Wir hoffen, dass Sie unsere treue Kundin bleiben.", br:"Надеемся, вы останетесь нашей постоянной клиенткой."}
+]);
+
+
+/* Слова приходят с полями b/br (пример и перевод примера). У фраз b — реплика диалога.
+   Разводим имена, чтобы один движок обслуживал оба модуля. */
+WORT2.forEach(function(x){x.ex=x.b;x.exr=x.br;delete x.b;delete x.br});
+
+var GRP_P=[["rettung","Спасение"],["bitte","Обращение и просьба"],["dank","Благодарность и извинение"],
+ ["meinung","Своё мнение"],["zustimm","Согласие и несогласие"],["frage","Вопрос собеседнику"],
+ ["alltag","Быт в Дрездене"]];
+var HUE_P={rettung:"#d9704f",bitte:"#5aa9e6",dank:"#5fb87a",meinung:"#b98ce0",
+ zustimm:"#e8b04b",frage:"#4fc4c4",alltag:"#e0845a"};
+
+var GRP_W=[["rahmen","Каркас доклада"],["arbeit2","Работа и условия"],["bewerb","Поиск работы"],
+ ["produkt","Продукт и бизнес-идея"],["argum2","Аргументация письма"],["ba2","Ответ на жалобу"]];
+var HUE_W={rahmen:"#e8b04b",arbeit2:"#5aa9e6",bewerb:"#5fb87a",
+ produkt:"#4fc4c4",argum2:"#b98ce0",ba2:"#d9704f"};
+
+var MOD={
+ phr:{data:PHR,grp:GRP_P,hue:HUE_P,key:"teil2_phr",list:"list",chips:"chips",cnt:"cnt",
+   leg:"Готовые фразы по функциям. Их не переводят — их достают целиком. Задача одна: чтобы в нужный момент фраза выскочила сама, без сборки из слов."},
+ wrt:{data:WORT2,grp:GRP_W,hue:HUE_W,key:"teil2_wrt",list:"list2",chips:"chips2",cnt:"cnt2",
+   leg:"Слова из твоих десяти текстов: 8 Vorträge, Beschwerdeantwort, Forumsbeitrag. Ты их когда-то собрал, но не выучил — они до сих пор чужие. Здесь они по одному, с примером и произношением."}
+};
+var cm="phr";
+function M(){return MOD[cm]}
+
+function e(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var SEL={phr:new Set(GRP_P.map(function(g){return g[0]})),
+         wrt:new Set(GRP_W.map(function(g){return g[0]}))};
+var BOX={phr:{},wrt:{}};
+["phr","wrt"].forEach(function(id){
+  try{var sv=localStorage.getItem(MOD[id].key);if(sv)BOX[id]=JSON.parse(sv)}catch(err){}});
+function save(){try{localStorage.setItem(M().key,JSON.stringify(BOX[cm]))}catch(err){}}
+function pool(){return M().data.filter(function(p){return SEL[cm].has(p.k)})}
+
+document.getElementById('hdr').innerHTML='<span class="ver">версия 2 · 20.08.2026</span>'+
+ PHR.length+' готовых фраз · '+WORT2.length+' слов из моих текстов · транскрипция · аудио';
+
+function buildChips(id){
+  var m=MOD[id],box=document.getElementById(m.chips);box.innerHTML='';
+  m.grp.forEach(function(g){
+    var c=document.createElement('div');c.className='chip on';c.textContent=g[1];
+    c.style.background=m.hue[g[0]];c.style.borderColor=m.hue[g[0]];
+    c.onclick=function(){
+      if(SEL[id].has(g[0])&&SEL[id].size>1){SEL[id].delete(g[0]);c.classList.remove('on');
+        c.style.background='';c.style.borderColor=''}
+      else{SEL[id].add(g[0]);c.classList.add('on');c.style.background=m.hue[g[0]];c.style.borderColor=m.hue[g[0]]}
+      render(id);if(id===cm)next()};
+    box.appendChild(c)})}
+buildChips('phr');buildChips('wrt');
+
+function cardHTML(p,color,idx,id){
+  var h='<div class="p" style="border-left-color:'+color+'">'+
+    '<button class="speak" data-p="'+idx+'" data-o="'+id+'">🔊 вслух</button>'+
+    '<div class="pde">'+e(p.d)+'</div>'+
+    '<div class="plat">['+e(p.l)+']</div>'+
+    '<div class="pru">'+e(p.r)+'</div>';
+  if(p.w)h+='<div class="pw">'+e(p.w)+'</div>';
+  if(p.ex)h+='<div class="dia"><div class="t">в предложении</div>'+
+    '<div class="l">'+e(p.ex)+'</div><div class="l ru">'+e(p.exr)+'</div></div>';
+  if(p.a)h+='<div class="dia"><div class="t">как это звучит живьём</div>'+
+    '<div class="l"><b>—</b> '+e(p.a)+'</div><div class="l"><b>—</b> '+e(p.b)+'</div></div>';
+  return h+'</div>'}
+
+function render(id){
+  var m=MOD[id],el=document.getElementById(m.list),h='',n=0;
+  m.grp.forEach(function(g){
+    if(!SEL[id].has(g[0]))return;
+    var list=m.data.filter(function(p){return p.k===g[0]});
+    if(!list.length)return;n+=list.length;
+    h+='<div class="grp" style="color:'+m.hue[g[0]]+'">'+g[1]+' · '+list.length+'</div>';
+    h+=list.map(function(p){return cardHTML(p,m.hue[g[0]],m.data.indexOf(p),id)}).join('')});
+  el.innerHTML=h;
+  document.getElementById(m.cnt).textContent=n+' из '+m.data.length;
+  el.querySelectorAll('[data-p]').forEach(function(btn){btn.onclick=function(){
+    speakCard(MOD[btn.dataset.o].data[+btn.dataset.p])}})}
+render('phr');render('wrt');
+
+/* ---------- Переключение модуля ---------- */
+function setMod(id){
+  cm=id;
+  document.querySelectorAll('.mod').forEach(function(x){x.classList.toggle('on',x.dataset.o===id)});
+  document.getElementById('mod-phr').style.display=id==='phr'?'':'none';
+  document.getElementById('mod-wrt').style.display=id==='wrt'?'':'none';
+  document.getElementById('leg').textContent=MOD[id].leg;
+  stopAudio();next()}
+document.querySelectorAll('.mod').forEach(function(x){x.onclick=function(){setMod(x.dataset.o)}});
+
+var mode='liste';
+document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});t.classList.add('on');
+  mode=t.dataset.m;['liste','drill','audio'].forEach(function(m){
+    document.getElementById(m).style.display=m===mode?'':'none'});
+  stopAudio();if(mode==='drill')next();if(mode==='audio')initVoices()}});
+
+/* ---------- Дрилл ---------- */
+var cur=null,shown=false,done=0;
+function pick(){var p=pool();if(!p.length)return null;
+  var b=BOX[cm];
+  var w=p.map(function(x){return {x:x,w:Math.pow(2,3-(b[x.d]||0))}});
+  var tot=w.reduce(function(a,c){return a+c.w},0),r=Math.random()*tot;
+  for(var i=0;i<w.length;i++){r-=w[i].w;if(r<=0)return w[i].x}return p[0]}
+function next(){cur=pick();shown=false;draw()}
+function draw(){
+  var b=document.getElementById('dbody'),n=document.getElementById('dbtns');
+  if(!cur){b.innerHTML='<div class="prompt">Выбери хотя бы одну группу.</div>';n.innerHTML='';return}
+  var p=pool(),bx=BOX[cm],strong=p.filter(function(x){return (bx[x.d]||0)>=3}).length;
+  document.getElementById('pbar').style.width=(strong/p.length*100)+'%';
+  document.getElementById('pcount').textContent='Освоено '+strong+' из '+p.length;
+  document.getElementById('pdone').textContent='За сессию: '+done;
+  if(!shown){
+    b.innerHTML='<div class="hint">скажи по-немецки — вслух</div><div class="prompt">'+e(cur.r)+'</div>';
+    n.innerHTML='<button class="pr" id="rev">Сказал — показать</button>';
+    document.getElementById('rev').onclick=function(){shown=true;draw()}}
+  else{
+    var h='<div class="answer">'+e(cur.d)+'</div><div class="plat">['+e(cur.l)+']</div>';
+    if(cur.w)h+='<div class="pw">'+e(cur.w)+'</div>';
+    if(cur.ex)h+='<div class="pw">'+e(cur.ex)+'<br><span style="opacity:.7">'+e(cur.exr)+'</span></div>';
+    b.innerHTML=h;
+    n.innerHTML='<button class="r" id="no">Не знал</button><button id="hear">🔊</button>'+
+      '<button class="g" id="yes">Знал</button>';
+    document.getElementById('no').onclick=function(){grade(0)};
+    document.getElementById('yes').onclick=function(){grade(1)};
+    document.getElementById('hear').onclick=function(){speakCard(cur)}}}
+function grade(ok){var b=BOX[cm];b[cur.d]=ok?Math.min(4,(b[cur.d]||0)+1):0;save();done++;next()}
+document.addEventListener('keydown',function(ev){if(mode!=='drill')return;
+  if(ev.code==='Space'){ev.preventDefault();if(!shown){shown=true;draw()}}
+  if(shown&&ev.key==='1')grade(0);if(shown&&ev.key==='2')grade(1)});
+
+/* ---------- Речь ---------- */
+var voices=[],playing=false,aTimer=null,wake=null;
+function initVoices(){
+  voices=speechSynthesis.getVoices();
+  var de=voices.filter(function(v){return /^de/i.test(v.lang)});
+  var ru=voices.filter(function(v){return /^(ru|uk)/i.test(v.lang)});
+  var s1=document.getElementById('vde'),s2=document.getElementById('vru');
+  var k1=s1.value,k2=s2.value;
+  s1.innerHTML=de.map(function(v){return '<option value="'+v.name+'">'+v.name+'</option>'}).join('');
+  s2.innerHTML='<option value="">— без озвучки —</option>'+
+    ru.map(function(v){return '<option value="'+v.name+'">'+v.name+'</option>'}).join('');
+  if(k1)s1.value=k1;if(k2)s2.value=k2;
+  document.getElementById('voicewarn').innerHTML=de.length?'':
+   '<div class="warn"><b>Немецкий голос не найден.</b> Поставь его в системе:<br>'+
+   'Windows → Параметры → Время и язык → Речь → Добавить голоса → Deutsch<br>'+
+   'macOS / iOS → Настройки → Универсальный доступ → Устный контент → Голоса<br>'+
+   'Android → Настройки → Специальные возможности → Синтез речи<br>Потом перезагрузи страницу.</div>'}
+speechSynthesis.onvoiceschanged=initVoices;
+function say(text,lang,voice,rate){
+  return new Promise(function(res){
+    if(!text||(!voice&&lang!=='de-DE')){res();return}
+    var u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=rate||0.9;
+    var v=voices.filter(function(x){return x.name===voice})[0];if(v)u.voice=v;
+    var fin=false,d=function(){if(!fin){fin=true;res()}};
+    u.onend=d;u.onerror=d;speechSynthesis.speak(u);
+    setTimeout(d,Math.max(3500,text.length*150/(rate||0.9)))})}
+function speakCard(p){try{speechSynthesis.cancel()}catch(err){}
+  var dv=document.getElementById('vde').value;
+  var q=say(p.d,'de-DE',dv,0.85);
+  if(p.ex)q=q.then(function(){return say(p.ex,'de-DE',dv,0.9)});
+  if(p.a)q=q.then(function(){return say(p.a,'de-DE',dv,0.9)})
+           .then(function(){return say(p.b,'de-DE',dv,0.9)});
+  return q}
+function countdown(sec){return new Promise(function(res){var n=sec,t=document.getElementById('atimer');
+  t.textContent=n;aTimer=setInterval(function(){n--;t.textContent=n>0?n:'';
+    if(n<=0){clearInterval(aTimer);res()}},1000)})}
+
+async function loopAudio(){
+  var body=document.getElementById('abody'),now=document.getElementById('anow');
+  var g=function(){return +document.getElementById('gap').value};
+  var rt=function(){return parseFloat(document.getElementById('rate').value)};
+  var rp=function(){return +document.getElementById('rep').value};
+  var dv=function(){return document.getElementById('vde').value};
+  var rv=function(){return document.getElementById('vru').value};
+  while(playing){
+    var p=pick();if(!p)break;
+    var gname='';M().grp.forEach(function(x){if(x[0]===p.k)gname=x[1]});
+    now.textContent=gname;
+    body.innerHTML='<div class="hint">скажи по-немецки</div><div class="prompt">'+e(p.r)+'</div>';
+    await say(p.r,'ru-RU',rv(),1);if(!playing)break;
+    await countdown(g());if(!playing)break;
+    body.innerHTML='<div class="answer">'+e(p.d)+'</div><div class="plat">['+e(p.l)+']</div>';
+    for(var i=0;i<rp();i++){if(!playing)break;await say(p.d,'de-DE',dv(),rt());
+      await new Promise(function(r){setTimeout(r,350)})}
+    if(!playing)break;
+    if(document.getElementById('dlg').value==='1'){
+      if(p.ex){
+        body.innerHTML='<div class="dia"><div class="t">в предложении</div>'+
+          '<div class="l">'+e(p.ex)+'</div><div class="l ru">'+e(p.exr)+'</div></div>';
+        await say(p.ex,'de-DE',dv(),rt())}
+      else if(p.a){
+        body.innerHTML='<div class="dia"><div class="t">в разговоре</div>'+
+          '<div class="l"><b>—</b> '+e(p.a)+'</div><div class="l"><b>—</b> '+e(p.b)+'</div></div>';
+        await say(p.a,'de-DE',dv(),rt());if(!playing)break;
+        await say(p.b,'de-DE',dv(),rt())}}
+    if(!playing)break;
+    var bx=BOX[cm];bx[p.d]=Math.min(4,(bx[p.d]||0)+1);save();
+    document.getElementById('atimer').textContent='';
+    await new Promise(function(r){setTimeout(r,700)})}
+  now.textContent=''}
+function stopAudio(){playing=false;if(aTimer)clearInterval(aTimer);
+  try{speechSynthesis.cancel()}catch(err){}
+  if(wake){try{wake.release()}catch(err){}wake=null}
+  var b=document.getElementById('aplay');if(b)b.textContent='▶ Старт'}
+document.getElementById('aplay').onclick=async function(){
+  if(playing){stopAudio();return}
+  if(!voices.length)initVoices();
+  try{if(navigator.wakeLock)wake=await navigator.wakeLock.request('screen')}catch(err){}
+  playing=true;this.textContent='⏸ Стоп';loopAudio()};
+document.getElementById('askip').onclick=function(){
+  try{speechSynthesis.cancel()}catch(err){};if(aTimer)clearInterval(aTimer)};
+initVoices();next();
+</script>
+<script>
+/* элементы уже существуют — включаем интерфейс */
+document.getElementById('nojs').style.display='none';
+document.getElementById('mods').style.display='flex';
+document.getElementById('tabs').style.display='flex';
+document.getElementById('mod-wrt').style.display='none';
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

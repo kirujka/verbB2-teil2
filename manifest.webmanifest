@@ -1,0 +1,26 @@
+{
+  "name": "Kartei Pro · Teil 2 — Redemittel und meine Wörter",
+  "short_name": "Kartei 2",
+  "description": "Готовые фразы для Sprechen плюс слова из моих собственных текстов",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e1218",
+  "theme_color": "#0e1218",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
